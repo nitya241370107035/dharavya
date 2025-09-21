@@ -1,8 +1,9 @@
+
 // src/app/trip-planner/components/itinerary-display.tsx
 "use client";
 
 import React from "react";
-import { type TripPlannerOutput } from "@/ai/flows/trip-planner";
+import { type TripPlannerOutput } from "@/ai/flows/trip-planner-types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {

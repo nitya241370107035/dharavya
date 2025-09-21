@@ -1,10 +1,12 @@
+
 // src/app/trip-planner/components/trip-planner-home.tsx
 "use client";
 
 import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { planTrip, TripPlannerInputSchema, type TripPlannerInput, type TripPlannerOutput } from "@/ai/flows/trip-planner";
+import { planTrip } from "@/ai/flows/trip-planner";
+import { TripPlannerInputSchema, type TripPlannerInput, type TripPlannerOutput } from "@/ai/flows/trip-planner-types";
 import { monuments } from "@/lib/monuments";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
