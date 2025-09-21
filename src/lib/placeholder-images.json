@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "monument-taj-mahal",
+      "description": "The Taj Mahal at sunrise",
+      "imageUrl": "https://picsum.photos/seed/tajmahal/600/400",
+      "imageHint": "Taj Mahal"
+    },
+    {
+      "id": "monument-lotus-temple",
+      "description": "The Lotus Temple in Delhi",
+      "imageUrl": "https://picsum.photos/seed/lotus/600/400",
+      "imageHint": "Lotus Temple"
+    },
+    {
+      "id": "monument-charminar",
+      "description": "The Charminar monument in Hyderabad",
+      "imageUrl": "https://picsum.photos/seed/charminar/600/400",
+      "imageHint": "Charminar Hyderabad"
+    },
+    {
+      "id": "monument-hampi-chariot",
+      "description": "The stone chariot at Hampi",
+      "imageUrl": "https://picsum.photos/seed/hampi/600/400",
+      "imageHint": "Hampi chariot"
+    },
+    {
+      "id": "map-india",
+      "description": "A stylized map of India",
+      "imageUrl": "https://picsum.photos/seed/indiamap/800/1000",
+      "imageHint": "India map"
+    }
+  ]
 }
