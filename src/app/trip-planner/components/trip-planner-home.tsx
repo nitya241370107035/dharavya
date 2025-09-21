@@ -3,7 +3,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Map, Star, Heart, List, Bot, Bus, Train, Car, Plane, Footprints, Clock, Wallet, History, Architecture, Camera } from "lucide-react";
+import { Map, Star, Heart, List, Bot, Bus, Train, Car, Plane, Footprints, Clock, Wallet, History, Landmark, Camera } from "lucide-react";
 
 export default function TripPlannerHome() {
   return (
@@ -66,7 +66,7 @@ export default function TripPlannerHome() {
             <h4 className="font-semibold mb-2">Interest Type</h4>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline"><History className="mr-2" />History</Button>
-              <Button variant="outline"><Architecture className="mr-2" />Architecture</Button>
+              <Button variant="outline"><Landmark className="mr-2" />Architecture</Button>
               <Button variant="outline">Fun Facts</Button>
               <Button variant="outline"><Camera className="mr-2" />Photography</Button>
             </div>
