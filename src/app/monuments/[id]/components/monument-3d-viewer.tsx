@@ -47,14 +47,16 @@ export default function Monument3DViewer({
   return (
     <Card className="overflow-hidden">
       <CardContent className="p-2">
-        <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden">
-          <Image
-            src={monument.image.url}
-            alt={`3D model of ${monument.name}`}
-            fill
-            className="object-cover"
-            data-ai-hint={monument.image.hint}
-          />
+        <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden flex items-center justify-center">
+          {/* 
+            This is a placeholder for a 3D model viewer. 
+            To implement a full 3D viewer, you would use a library like @react-three/fiber and @react-three/drei.
+            For now, we're showing the model file name to indicate it's loaded.
+          */}
+          <div className="text-center text-muted-foreground">
+            <p>3D Model:</p>
+            <p className="font-mono text-sm">{monument.modelPlaceholder}</p>
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
           <div className="absolute bottom-4 left-4 text-white">
             <h3 className="font-bold text-lg">{monument.name}</h3>
