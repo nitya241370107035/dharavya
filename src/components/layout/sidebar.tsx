@@ -29,6 +29,7 @@ import {
   Bot,
   PanelLeft,
   Settings,
+  Briefcase,
 } from "lucide-react";
 import AIOnboardingAgent from "../ai/ai-onboarding-agent";
 
@@ -82,6 +83,18 @@ export default function AppSidebar() {
                 <Link href="/game">
                   <Swords />
                   <span>Game</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === "/trip-planner"}
+                tooltip={{ children: "Trip Planner" }}
+              >
+                <Link href="/trip-planner">
+                  <Briefcase />
+                  <span>Trip Planner</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

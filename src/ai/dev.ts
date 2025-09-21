@@ -4,3 +4,4 @@ config();
 import '@/ai/flows/ai-agent-onboarding.ts';
 import '@/ai/flows/ar-interaction-guidance.ts';
 import '@/ai/flows/cultural-chatbot.ts';
+import '@/ai/flows/trip-planner.ts';
