@@ -60,7 +60,6 @@ export default function Monument3DViewer({
                 shadows
                 dpr={[1, 2]}
                 camera={{ fov: 50, position: [0, 1, 5] }}
-                style={{touchAction: 'none'}}
               >
               <Stage environment="city" intensity={0.6}>
                   <Model path={monument.modelPath} />
