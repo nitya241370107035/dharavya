@@ -42,12 +42,12 @@ export const monuments: Monument[] = [
     summary:
       "An ivory-white marble mausoleum on the south bank of the Yamuna river in the Indian city of Agra.",
     history:
-      "Commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal. The construction project took around 22 years to complete, involving thousands of artisans and craftsmen. It is a testament to the emperor's eternal love for his wife.",
+      "Commissioned in 1632 by the Mughal emperor Shah Jahan to house the tomb of his favourite wife, Mumtaz Mahal, it also houses the tomb of Shah Jahan himself. The construction project took around 22 years to complete, involving thousands of artisans and craftsmen. It is a testament to the emperor's eternal love for his wife and remains one of the most iconic symbols of India.",
     architecture:
-      "The Taj Mahal is the pinnacle of Mughal architecture, blending Indian, Persian, and Islamic styles. The mausoleum is built of white marble that seems to change color depending on the daylight. The complex is perfectly symmetrical, with the tomb at its center, flanked by four minarets.",
-    funFacts: "The colour of the Taj Mahal appears to change depending on the time of day and whether there's a moon at night. Over 1,000 elephants were used to transport building materials during its construction. The four minarets are slightly tilted outwards to protect the main tomb in case of an earthquake.",
+      "The Taj Mahal is the pinnacle of Mughal architecture, blending Indian, Persian, and Islamic styles. The mausoleum is built of white marble that seems to change color depending on the daylight. The complex is perfectly symmetrical, with the tomb at its center, flanked by four minarets. The main dome is surrounded by four smaller domes and the interior is richly decorated with inlaid precious stones.",
+    funFacts: "The colour of the Taj Mahal appears to change depending on the time of day and whether there's a moon at night. Over 1,000 elephants were used to transport building materials during its construction. The four minarets are slightly tilted outwards to protect the main tomb in case of an earthquake. A second, black marble Taj Mahal was planned by Shah Jahan across the river, but was never built.",
     location: { lat: 27.1751, lng: 78.0421 },
-    modelPlaceholder: "taj_mahal.glb",
+    modelPlaceholder: "/models/taj_mahal.glb",
     image: findImage("monument-taj-mahal"),
     multilingual: {
       hi: {
@@ -64,12 +64,12 @@ export const monuments: Monument[] = [
     name: "Lotus Temple",
     summary: "A Baháʼí House of Worship that was dedicated in December 1986. Notable for its flowerlike shape.",
     history:
-      "Designed by Iranian architect Fariborz Sahba and completed in 1986. Since its inauguration, it has become one of the most visited buildings in the world, attracting millions of people from all faiths and backgrounds. It has won numerous architectural awards for its unique design.",
+      "Designed by Iranian architect Fariborz Sahba and completed in 1986. The land for the temple was purchased with funds donated by Ardishír Rustampúr of Hyderabad. Since its inauguration, it has become one of the most visited buildings in the world, attracting millions of people from all faiths and backgrounds. It has won numerous architectural awards for its unique design.",
     architecture:
-      "The building is composed of 27 free-standing marble-clad 'petals' arranged in clusters of three to form nine sides. The nine doors of the Lotus Temple open onto a central hall, capable of holding up to 2,500 people. The structure is surrounded by nine ponds and gardens.",
-    funFacts: "The Lotus Temple is open to all, regardless of religion or any other qualification. It's one of only seven major Baháʼí temples in the world. The number nine is significant in the Baháʼí faith, representing completeness and perfection, which is reflected in the temple's nine sides and ponds.",
+      "The building is composed of 27 free-standing marble-clad 'petals' arranged in clusters of three to form nine sides, creating a lotus flower shape. The nine doors of the Lotus Temple open onto a central hall, capable of holding up to 2,500 people. The structure is surrounded by nine ponds and gardens, which help ventilate the building.",
+    funFacts: "The Lotus Temple is open to all, regardless of religion or any other qualification. It's one of only seven major Baháʼí temples in the world. The number nine is significant in the Baháʼí faith, representing completeness and perfection, which is reflected in the temple's nine sides and ponds. The marble for the temple was sourced from the same quarries in Greece as the ancient Parthenon.",
     location: { lat: 28.5535, lng: 77.2588 },
-    modelPlaceholder: "lotus_temple.glb",
+    modelPlaceholder: "/models/lotus_temple.glb",
     image: findImage("monument-lotus-temple"),
     multilingual: {
       hi: {
@@ -85,12 +85,12 @@ export const monuments: Monument[] = [
     id: "charminar",
     name: "Charminar",
     summary: "A monument and mosque located in Hyderabad, Telangana, India. Constructed in 1591.",
-    history: "Built in 1591 by Muhammad Quli Qutb Shah, the fifth ruler of the Qutb Shahi dynasty. He built the monument to celebrate the end of a deadly plague and prayed for the end of the epidemic. The city of Hyderabad was designed around the Charminar.",
+    history: "Built in 1591 by Muhammad Quli Qutb Shah, the fifth ruler of the Qutb Shahi dynasty. He built the monument to celebrate the end of a deadly plague and prayed for the end of the epidemic. The city of Hyderabad was designed around the Charminar, with the monument at its center.",
     architecture:
-      "An exquisite example of Indo-Islamic architecture with Persian influences. The structure is made of granite and lime-mortar. It is a square structure with each side 20 meters long, with four grand arches each facing a fundamental direction. At each corner stands an exquisitely shaped minaret, 56 meters high.",
-    funFacts: "The number four is said to be heavily featured in the design of Charminar, as it was built to commemorate the fourth Caliph of Islam. There is a secret tunnel from Charminar to Golconda Fort, built as an escape route for the royal family in times of siege. The clock on the Charminar was added in 1889.",
+      "An exquisite example of Indo-Islamic architecture with Persian influences. The structure is made of granite and lime-mortar. It is a square structure with each side 20 meters long, with four grand arches each facing a fundamental direction. At each corner stands an exquisitely shaped minaret, 56 meters high, with a double balcony.",
+    funFacts: "The number four is said to be heavily featured in the design of Charminar, as it was built to commemorate the fourth Caliph of Islam. There is a secret tunnel from Charminar to Golconda Fort, built as an escape route for the royal family in times of siege, though its existence is debated. The clock on the Charminar was added in 1889. There is a mosque on the top floor of the structure.",
     location: { lat: 17.3616, lng: 78.4747 },
-    modelPlaceholder: "charminar.glb",
+    modelPlaceholder: "/models/charminar.glb",
     image: findImage("monument-charminar"),
     multilingual: {
       hi: {
@@ -106,11 +106,11 @@ export const monuments: Monument[] = [
     id: "hampi-chariot",
     name: "Hampi Chariot",
     summary: "A stone chariot located in the Vittala Temple complex in Hampi, a UNESCO World Heritage Site.",
-    history: "Built in the 16th century during the reign of King Krishnadevaraya of the Vijayanagara Empire. The Vittala Temple is dedicated to Lord Vishnu, and the chariot is a shrine to Garuda, the eagle mount of Vishnu. Hampi itself was the capital of the Vijayanagara Empire and a major center of trade.",
-    architecture: "It is a monolithic sculpture, meaning it was carved from a single piece of granite. The chariot is considered one of the most stunning examples of Dravidian architecture. The intricate carvings depict mythological scenes and figures. The craftsmanship is so fine that the joints in the stone are barely visible.",
-    funFacts: "The wheels of the chariot were once capable of revolving, and visitors could actually turn them. Today, they have been cemented to avoid damage. The chariot is one of only three stone chariots in India, the others being in Konark, Odisha, and Mahabalipuram, Tamil Nadu. Hampi is also known as the 'city of ruins'.",
+    history: "Built in the 16th century during the reign of King Krishnadevaraya of the Vijayanagara Empire. The Vittala Temple is dedicated to Lord Vishnu, and the chariot is a shrine to Garuda, the eagle mount of Vishnu. Hampi itself was the prosperous capital of the Vijayanagara Empire and a major center of trade and culture.",
+    architecture: "It is a monolithic sculpture, meaning it was carved from a single piece of granite, though it appears to be constructed from multiple parts. The chariot is considered one of the most stunning examples of Dravidian architecture. The intricate carvings depict mythological scenes, floral motifs, and battle scenes. The craftsmanship is so fine that the joints in the stone are barely visible.",
+    funFacts: "The wheels of the chariot were once capable of revolving, and visitors could actually turn them. Today, they have been cemented to avoid damage. The chariot is one of only three stone chariots in India, the others being in Konark, Odisha, and Mahabalipuram, Tamil Nadu. The chariot is featured on the Indian 50 rupee banknote. Hampi is also known as the 'city of ruins' and is a vast open-air museum.",
     location: { lat: 15.3350, lng: 76.4600 },
-    modelPlaceholder: "hampi_chariot.glb",
+    modelPlaceholder: "/models/hampi_chariot.glb",
     image: findImage("monument-hampi-chariot"),
     multilingual: {
       hi: {
