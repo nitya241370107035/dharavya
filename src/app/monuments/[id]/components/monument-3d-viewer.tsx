@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import type { Monument } from "@/lib/monuments";
-import Image from "next/image";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Stage } from "@react-three/drei";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +16,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Monument3DViewer({
   monument,
@@ -48,17 +50,22 @@ export default function Monument3DViewer({
     <Card className="overflow-hidden">
       <CardContent className="p-2">
         <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden flex items-center justify-center">
-          {/* 
-            This is a placeholder for a 3D model viewer. 
-            To implement a full 3D viewer, you would use a library like @react-three/fiber and @react-three/drei.
-            For now, we're showing the model file name to indicate it's loaded.
-          */}
-          <div className="text-center text-muted-foreground">
-            <p>3D Model:</p>
-            <p className="font-mono text-sm">{monument.modelPlaceholder}</p>
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-          <div className="absolute bottom-4 left-4 text-white">
+           <Suspense fallback={<Skeleton className="w-full h-full" />}>
+             <Canvas
+                shadows
+                dpr={[1, 2]}
+                camera={{ fov: 50, position: [0, 1, 5] }}
+                style={{touchAction: 'none'}}
+              >
+              <Stage environment="city" intensity={0.6}>
+                  <primitive object={monument.modelPlaceholder} />
+              </Stage>
+              <OrbitControls autoRotate />
+            </Canvas>
+          </Suspense>
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+          <div className="absolute bottom-4 left-4 text-white pointer-events-none">
             <h3 className="font-bold text-lg">{monument.name}</h3>
             <p className="text-sm">3D Model View</p>
           </div>
