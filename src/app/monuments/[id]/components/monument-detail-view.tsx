@@ -1,3 +1,5 @@
+"use client";
+
 import type { Monument } from "@/lib/monuments";
 import {
   Tabs,

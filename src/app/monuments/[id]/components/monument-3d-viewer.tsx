@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense } from "react";
+import React, { Suspense, useState, useEffect } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Stage, useGLTF } from "@react-three/drei";
@@ -29,6 +29,11 @@ export default function Monument3DViewer({
   monument: Monument;
 }) {
   const { toast } = useToast();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleInteraction = async (action: string) => {
     toast({
@@ -56,16 +61,18 @@ export default function Monument3DViewer({
       <CardContent className="p-2">
         <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden flex items-center justify-center">
            <Suspense fallback={<Skeleton className="w-full h-full" />}>
-             <Canvas
-                shadows
-                dpr={[1, 2]}
-                camera={{ fov: 50, position: [0, 1, 5] }}
-              >
-              <Stage environment="city" intensity={0.6}>
-                  <Model path={monument.modelPath} />
-              </Stage>
-              <OrbitControls autoRotate />
-            </Canvas>
+            {isMounted && (
+               <Canvas
+                  shadows
+                  dpr={[1, 2]}
+                  camera={{ fov: 50, position: [0, 1, 5] }}
+                >
+                <Stage environment="city" intensity={0.6}>
+                    <Model path={monument.modelPath} />
+                </Stage>
+                <OrbitControls autoRotate />
+              </Canvas>
+            )}
           </Suspense>
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
