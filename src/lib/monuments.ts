@@ -1,10 +1,4 @@
 import { PlaceHolderImages } from "./placeholder-images";
-import { useGLTF } from '@react-three/drei';
-
-useGLTF.preload('/models/india.glb');
-useGLTF.preload('/models/lotus_temple-v1.glb');
-useGLTF.preload('/models/charminar-v1.glb');
-useGLTF.preload('/models/hampi_chariot_-_momento_of_hope-v1.glb');
 
 export type Monument = {
   id: string;
@@ -17,7 +11,7 @@ export type Monument = {
     lat: number;
     lng: number;
   };
-  modelPlaceholder: any;
+  modelPath: string;
   image: {
     url: string;
     hint: string;
@@ -41,12 +35,6 @@ const findImage = (id: string) => {
   };
 };
 
-const India = () => useGLTF('/models/india.glb').scene.clone();
-const LotusTemple = () => useGLTF('/models/lotus_temple-v1.glb').scene.clone();
-const Charminar = () => useGLTF('/models/charminar-v1.glb').scene.clone();
-const HampiChariot = () => useGLTF('/models/hampi_chariot_-_momento_of_hope-v1.glb').scene.clone();
-
-
 export const monuments: Monument[] = [
   {
     id: "taj-mahal",
@@ -59,7 +47,7 @@ export const monuments: Monument[] = [
       "The Taj Mahal is the pinnacle of Mughal architecture, blending Indian, Persian, and Islamic styles. The mausoleum is built of white marble that seems to change color depending on the daylight. The complex is perfectly symmetrical, with the tomb at its center, flanked by four minarets. The main dome is surrounded by four smaller domes and the interior is richly decorated with inlaid precious stones, using a technique known as pietra dura. The entire complex is set around a large charbagh (a four-part garden). The tomb is the central focus of the entire complex of the Taj Mahal. It is a large, white marble structure standing on a square plinth and consists of a symmetrical building with an iwan (an arch-shaped doorway) topped by a large dome and finial. Like most Mughal tombs, the basic elements are Persian in origin.",
     funFacts: "The colour of the Taj Mahal appears to change depending on the time of day and whether there's a moon at night. Over 1,000 elephants were used to transport building materials during its construction. The four minarets are slightly tilted outwards to protect the main tomb in case of an earthquake. A second, black marble Taj Mahal was planned by Shah Jahan across the river, but was never built. The inscriptions from the Quran on the walls change in size to ensure they look consistent from a distance. More than 20,000 workers from all over Asia and Europe were employed to build the monument. The architect of the Taj Mahal is not definitively known, but Ustad Ahmed Lahori is often credited.",
     location: { lat: 27.1751, lng: 78.0421 },
-    modelPlaceholder: India(),
+    modelPath: "/models/india.glb",
     image: findImage("monument-taj-mahal"),
     multilingual: {
       hi: {
@@ -81,7 +69,7 @@ export const monuments: Monument[] = [
       "The building is composed of 27 free-standing marble-clad 'petals' arranged in clusters of three to form nine sides, creating a lotus flower shape. The nine doors of the Lotus Temple open onto a central hall, capable of holding up to 2,500 people. The structure is surrounded by nine ponds and gardens, which help ventilate the building and maintain a serene atmosphere. The use of natural light is a key feature of its design. The structure is made of white marble from Penteli mountain in Greece, the very same from which many ancient monuments and other Baháʼí Houses of Worship are built.",
     funFacts: "The Lotus Temple is open to all, regardless of religion or any other qualification. It's one of only seven major Baháʼí temples in the world. The number nine is significant in the Baháʼí faith, representing completeness and perfection, which is reflected in the temple's nine sides and ponds. The marble for the temple was sourced from the same quarries in Greece as the ancient Parthenon. There are no sermons or ritualistic ceremonies practiced inside. The chief architect, Fariborz Sahba, took 10 years to design the temple. The temple property covers 26 acres.",
     location: { lat: 28.5535, lng: 77.2588 },
-    modelPlaceholder: LotusTemple(),
+    modelPath: "/models/lotus_temple-v1.glb",
     image: findImage("monument-lotus-temple"),
     multilingual: {
       hi: {
@@ -102,7 +90,7 @@ export const monuments: Monument[] = [
       "An exquisite example of Indo-Islamic architecture with Persian influences. The structure is made of granite and lime-mortar. It is a square structure with each side 20 meters long, with four grand arches each facing a fundamental direction. At each corner stands an exquisitely shaped minaret, 56 meters high, with a double balcony. Each minaret has 149 winding steps leading to the top. The Charminar is a square structure with each side 20 meters (approximately 66 feet) long, with four grand arches each facing a fundamental point that opens into four streets. At each corner stands an exquisitely shaped minaret, 56 meters (approximately 184 feet) high, with a double balcony. The minarets are crowned with a bulbous dome with dainty, petal-like designs at the base.",
     funFacts: "The number four is said to be heavily featured in the design of Charminar, as it was built to commemorate the fourth Caliph of Islam. There is a secret tunnel from Charminar to Golconda Fort, built as an escape route for the royal family in times of siege, though its existence is debated. The clock on the Charminar was added in 1889. There is a mosque on the top floor of the structure, which is the oldest in Hyderabad. The monument is said to have been built at the very center of the city, at the intersection of the historical trade routes that connect the markets of Golconda with the port city of Machilipatnam.",
     location: { lat: 17.3616, lng: 78.4747 },
-    modelPlaceholder: Charminar(),
+    modelPath: "/models/charminar-v1.glb",
     image: findImage("monument-charminar"),
     multilingual: {
       hi: {
@@ -122,7 +110,7 @@ export const monuments: Monument[] = [
     architecture: "It is a monolithic sculpture, meaning it was carved from a single piece of granite, though it appears to be constructed from multiple parts. The chariot is considered one of the most stunning examples of Dravidian architecture. The intricate carvings depict mythological scenes, floral motifs, and battle scenes. The craftsmanship is so fine that the joints in the stone are barely visible, giving it a seamless appearance. The chariot is actually a shrine, dedicated to Garuda, the official vehicle of Lord Vishnu. The base on which the chariot rests is a rectangular platform with carvings of the mythical battle scenes.",
     funFacts: "The wheels of the chariot were once capable of revolving, and visitors could actually turn them. Today, they have been cemented to avoid damage. The chariot is one of only three stone chariots in India, the others being in Konark, Odisha, and Mahabalipuram, Tamil Nadu. The chariot is featured on the Indian 50 rupee banknote. Hampi is also known as the 'city of ruins' and is a vast open-air museum with over 1,600 surviving remains. The Vittala Temple complex also features 'musical pillars' that produce musical notes when tapped.",
     location: { lat: 15.3350, lng: 76.4600 },
-    modelPlaceholder: HampiChariot(),
+    modelPath: "/models/hampi_chariot_-_momento_of_hope-v1.glb",
     image: findImage("monument-hampi-chariot"),
     multilingual: {
       hi: {

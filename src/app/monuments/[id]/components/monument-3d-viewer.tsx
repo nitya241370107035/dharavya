@@ -3,7 +3,7 @@
 import React, { Suspense } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Stage } from "@react-three/drei";
+import { OrbitControls, Stage, useGLTF } from "@react-three/drei";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +17,11 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
 import { Skeleton } from "@/components/ui/skeleton";
+
+function Model({ path }: { path: string }) {
+  const { scene } = useGLTF(path);
+  return <primitive object={scene} />;
+}
 
 export default function Monument3DViewer({
   monument,
@@ -58,7 +63,7 @@ export default function Monument3DViewer({
                 style={{touchAction: 'none'}}
               >
               <Stage environment="city" intensity={0.6}>
-                  <primitive object={monument.modelPlaceholder} />
+                  <Model path={monument.modelPath} />
               </Stage>
               <OrbitControls autoRotate />
             </Canvas>
