@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,11 @@ import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
 
 export default function Monument3DViewer({ monument }: { monument: Monument }) {
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleInteraction = async (action: string) => {
     toast({
@@ -36,16 +41,18 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     <Card className="overflow-hidden">
       <CardContent className="p-2">
         <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden">
-          <model-viewer
-            src={monument.modelPath}
-            alt={`A 3D model of ${monument.name}`}
-            camera-controls
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            shadow-intensity="1"
-            style={{ width: "100%", height: "100%", position: "absolute" }}
-            poster={monument.image.url}
-          ></model-viewer>
+          {isClient && (
+            <model-viewer
+              src={monument.modelPath}
+              alt={`A 3D model of ${monument.name}`}
+              camera-controls
+              ar
+              ar-modes="webxr scene-viewer quick-look"
+              shadow-intensity="1"
+              style={{ width: "100%", height: "100%", position: "absolute" }}
+              poster={monument.image.url}
+            ></model-viewer>
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
           <div className="absolute bottom-4 left-4 text-white pointer-events-none">
             <h3 className="font-bold text-lg">{monument.name}</h3>
