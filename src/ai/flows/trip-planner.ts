@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-const TripPlannerInputSchema = z.object({
+export const TripPlannerInputSchema = z.object({
   monuments: z.array(z.string()).describe('A list of monument names to include in the trip.'),
   travelMode: z.enum(['Bus', 'Train', 'Car', 'Flight', 'Walking']).describe('The preferred mode of travel.'),
   timeAvailable: z.enum(['Half-day', 'Full-day', 'Multiple days']).describe('The total time available for the trip.'),
@@ -36,7 +36,7 @@ const RouteSegmentSchema = z.object({
     directions: z.string().describe("Brief, high-level directions."),
 });
 
-const TripPlannerOutputSchema = z.object({
+export const TripPlannerOutputSchema = z.object({
   itinerary: z.array(z.union([MonumentStopSchema, RouteSegmentSchema])).describe('A sequence of monument visits and travel segments.'),
   recommendations: z.object({
     restaurants: z.array(z.string()).optional(),
