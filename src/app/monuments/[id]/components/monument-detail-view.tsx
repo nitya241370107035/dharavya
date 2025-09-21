@@ -56,7 +56,6 @@ export default function MonumentDetailView({
           </Tabs>
         </div>
       </div>
-      <CulturalChatbot monumentName={monument.name} />
     </div>
   );
 }
