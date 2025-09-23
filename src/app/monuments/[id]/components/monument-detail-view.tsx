@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Monument } from "@/lib/monuments";
@@ -10,6 +11,9 @@ import {
 import Monument3DViewer from "./monument-3d-viewer";
 import CulturalChatbot from "@/components/ai/cultural-chatbot";
 import { Clock, Archive, Scaling, Lightbulb } from "lucide-react";
+import ReviewList from "@/components/reviews/review-list";
+import ReviewForm from "@/components/reviews/review-form";
+import { Separator } from "@/components/ui/separator";
 
 export default function MonumentDetailView({
   monument,
@@ -54,6 +58,22 @@ export default function MonumentDetailView({
                 <p>{monument.funFacts}</p>
             </TabsContent>
           </Tabs>
+        </div>
+      </div>
+      
+      <Separator className="my-12" />
+
+      <div>
+        <h2 className="text-3xl font-headline font-bold mb-6">Reviews & Ratings</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h3 className="text-xl font-semibold mb-4">Leave a Review</h3>
+                <ReviewForm monumentId={monument.id} />
+            </div>
+            <div>
+                <h3 className="text-xl font-semibold mb-4">Visitor Feedback</h3>
+                <ReviewList monumentId={monument.id} />
+            </div>
         </div>
       </div>
     </div>
