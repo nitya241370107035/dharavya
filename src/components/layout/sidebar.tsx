@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import {
   Select,
@@ -20,7 +21,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
 import { AppLogo } from "@/components/icons/app-logo";
 import {
   Globe,
@@ -28,8 +28,6 @@ import {
   Map,
   Swords,
   Bot,
-  PanelLeft,
-  Settings,
   Briefcase,
   Waypoints,
 } from "lucide-react";
@@ -50,6 +48,7 @@ export default function AppSidebar() {
               Monumental India
             </span>
           </div>
+           <SidebarTrigger className="md:hidden"/>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
