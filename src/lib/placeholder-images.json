@@ -3,31 +3,67 @@
     {
       "id": "monument-taj-mahal",
       "description": "The Taj Mahal at sunrise",
-      "imageUrl": "https://picsum.photos/seed/tajmahal/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1564507592333-c60657eea523?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxUYWolMjBNYWhhbHxlbnwwfHx8fDE3NTg1OTgwODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "Taj Mahal"
     },
     {
       "id": "monument-lotus-temple",
       "description": "The Lotus Temple in Delhi",
-      "imageUrl": "https://picsum.photos/seed/lotus/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1586520748101-a5df6afa76f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxMb3R1cyUyMFRlbXBsZXxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "Lotus Temple"
     },
     {
       "id": "monument-charminar",
       "description": "The Charminar monument in Hyderabad",
-      "imageUrl": "https://picsum.photos/seed/charminar/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1681039947975-d686c57f02d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxDaGFybWluYXIlMjBIeWRlcmFiYWR8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "Charminar Hyderabad"
     },
     {
       "id": "monument-hampi-chariot",
       "description": "The stone chariot at Hampi",
-      "imageUrl": "https://picsum.photos/seed/hampi/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1670280226105-c9210a22274d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxIYW1waSUyMGNoYXJpb3R8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "Hampi chariot"
+    },
+    {
+      "id": "monument-adalaj-rudabai-vav",
+      "description": "Adalaj Rudabai Vav stepwell",
+      "imageUrl": "https://images.unsplash.com/photo-1701796784170-60980a4745f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxBZGFsYWolMjBzdGVwd2VsbHxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Adalaj stepwell"
+    },
+    {
+      "id": "monument-adalaj-stepwell",
+      "description": "Adalaj Stepwell",
+      "imageUrl": "https://images.unsplash.com/photo-1739614079097-23f5176c2940?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxBZGFsYWolMjBzdGVwd2VsbCUyMGludGVyaW9yfGVufDB8fHx8MTc1ODYxMTE0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Adalaj stepwell interior"
+    },
+    {
+      "id": "monument-bada-bagh-cenotaph",
+      "description": "Bada Bagh Cenotaph in Jaisalmer",
+      "imageUrl": "https://images.unsplash.com/photo-1652211185344-24e65afaa482?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxCYWRhJTIwQmFnaHxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Bada Bagh"
+    },
+    {
+      "id": "monument-ellora-caves",
+      "description": "Ellora Caves rock carvings",
+      "imageUrl": "https://images.unsplash.com/photo-1572461275348-bf5edc4e4ef9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxFbGxvcmElMjBDYXZlc3xlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Ellora Caves"
+    },
+    {
+      "id": "monument-humayans-tomb",
+      "description": "Humayun's Tomb in Delhi",
+      "imageUrl": "https://images.unsplash.com/photo-1647961292566-df26ff6f8502?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxIdW1heXVuJTIwVG9tYnxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Humayun Tomb"
+    },
+    {
+      "id": "monument-qutub-minar",
+      "description": "Qutub Minar tower in Delhi",
+      "imageUrl": "https://images.unsplash.com/photo-1664532747590-8ab69543f61c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxRdXR1YiUyME1pbmFyfGVufDB8fHx8MTc1ODYwMTQ2NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Qutub Minar"
     },
     {
       "id": "map-india",
       "description": "A stylized map of India",
-      "imageUrl": "https://picsum.photos/seed/indiamap/800/1000",
+      "imageUrl": "https://images.unsplash.com/photo-1553141836-ef5a03f71028?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8SW5kaWElMjBtYXB8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "India map"
     }
   ]
