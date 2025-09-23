@@ -3,61 +3,61 @@
     {
       "id": "monument-taj-mahal",
       "description": "The Taj Mahal at sunrise",
-      "imageUrl": "https://images.unsplash.com/photo-1526711657229-e7e080ed7aa1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxUYWolMjBNYWhhbHxlbnwwfHx8fDE3NTg1OTgwODl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/taj_mahal.jpg",
       "imageHint": "Taj Mahal"
     },
     {
       "id": "monument-lotus-temple",
       "description": "The Lotus Temple in Delhi",
-      "imageUrl": "https://images.unsplash.com/photo-1667201814086-9d9104d90283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxMb3R1cyUyMFRlbXBsZXxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/lotus_temple.jpg",
       "imageHint": "Lotus Temple"
     },
     {
       "id": "monument-charminar",
       "description": "The Charminar monument in Hyderabad",
-      "imageUrl": "https://images.unsplash.com/photo-1601121989537-750541175b95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDaGFybWluYXIlMjBIeWRlcmFiYWR8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/charminar.jpg",
       "imageHint": "Charminar Hyderabad"
     },
     {
       "id": "monument-hampi-chariot",
       "description": "The stone chariot at Hampi",
-      "imageUrl": "https://images.unsplash.com/photo-1706897516719-f25079bf55f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxIYW1waSUyMGNoYXJpb3R8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/hampi_chariot.webp",
       "imageHint": "Hampi chariot"
     },
     {
       "id": "monument-adalaj-rudabai-vav",
       "description": "Adalaj Rudabai Vav stepwell",
-      "imageUrl": "https://storage.googleapis.com/stabl-agent-testing/initial-project-images/Adalaj-Stepwell-Interior.jpg",
+      "imageUrl": "/images/adalaj_rudabai_vav.jpg",
       "imageHint": "Adalaj stepwell"
     },
     {
       "id": "monument-adalaj-stepwell",
       "description": "Adalaj Stepwell",
-      "imageUrl": "https://storage.googleapis.com/stabl-agent-testing/initial-project-images/Adalaj-Stepwell-Interior.jpg",
+      "imageUrl": "/images/adalaj_stepwell.jpg",
       "imageHint": "Adalaj stepwell interior"
     },
     {
       "id": "monument-bada-bagh-cenotaph",
       "description": "Bada Bagh Cenotaph in Jaisalmer",
-      "imageUrl": "https://images.unsplash.com/photo-1727798448236-f99a244215e0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8QmFkYSUyMEJhZ2h8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/bada_bagh_cenotaph.jpg",
       "imageHint": "Bada Bagh"
     },
     {
       "id": "monument-ellora-caves",
       "description": "Ellora Caves rock carvings",
-      "imageUrl": "https://images.unsplash.com/photo-1701430662602-1821d7bd7bc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxFbGxvcmElMjBDYXZlc3xlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/ellora_caves.jpg",
       "imageHint": "Ellora Caves"
     },
     {
       "id": "monument-humayans-tomb",
       "description": "Humayun's Tomb in Delhi",
-      "imageUrl": "https://images.unsplash.com/photo-1678468826224-886aaccd22eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxIdW1heXVuJTIwVG9tYnxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/humayans_tomb_delhi.jpg",
       "imageHint": "Humayun Tomb"
     },
     {
       "id": "monument-qutub-minar",
       "description": "Qutub Minar tower in Delhi",
-      "imageUrl": "https://images.unsplash.com/photo-1717224202659-20cabe7b57e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8UXV0dWIlMjBNaW5hcnxlbnwwfHx8fDE3NTg2MDE0NjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/qutubminar.jpg",
       "imageHint": "Qutub Minar"
     },
     {
@@ -69,43 +69,43 @@
     {
       "id": "monument-ashapura-mata-stepwell",
       "description": "Ashapura Mata Stepwell in Ahmedabad",
-      "imageUrl": "https://images.unsplash.com/photo-1724849306209-731cc2b624ef?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxBc2hhcHVyYSUyMHN0ZXB3ZWxsfGVufDB8fHx8MTc1ODYxNjEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/ashapura_mata_stepwell_ahmedabad.jpg",
       "imageHint": "Ashapura stepwell"
     },
     {
       "id": "monument-jagannath-puri-temple",
       "description": "Jagannath Puri Temple",
-      "imageUrl": "https://images.unsplash.com/photo-1698482813158-b01d4a0f5e13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxKYWdhbm5hdGglMjBQdXJpJTIwVGVtcGxlfGVufDB8fHx8MTc1ODYxNjEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/jagannath_puri_temple.jpg",
       "imageHint": "Jagannath temple"
     },
     {
       "id": "monument-jethabhai-ni-vav",
       "description": "Jethabhai ni Vav",
-      "imageUrl": "https://images.unsplash.com/photo-1696128893790-ee24f4d46635?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxKZXRoYWJoYWklMjBzdGVwd2VsbHxlbnwwfHx8fDE3NTg2MTYxMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/jethabai_ni_vav.jpg",
       "imageHint": "Jethabhai stepwell"
     },
     {
       "id": "monument-modhera-sun-temple",
       "description": "Modhera Sun Temple",
-      "imageUrl": "https://images.unsplash.com/photo-1700422046202-6cb960703212?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxNb2RoZXJhJTIwdGVtcGxlfGVufDB8fHx8MTc1ODYxNjEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/modhera_sun_temple.jpg",
       "imageHint": "Modhera temple"
     },
     {
       "id": "monument-neemrana-stepwell",
       "description": "Neemrana Stepwell",
-      "imageUrl": "https://images.unsplash.com/photo-1706183644092-58d222545736?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8TmVlbXJhbmElMjBzdGVwd2VsbHxlbnwwfHx8fDE3NTg2MTYxMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/neemrana_upper_level.jpg",
       "imageHint": "Neemrana stepwell"
     },
     {
       "id": "monument-rajon-ki-baoli",
       "description": "Rajon ki Baoli Stepwell",
-      "imageUrl": "https://images.unsplash.com/photo-1587651756806-b7795e183eee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxSYWpvbiUyMHN0ZXB3ZWxsfGVufDB8fHx8MTc1ODYxNjEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/rajon_ki_baoli_stepwell_delhi.jpg",
       "imageHint": "Rajon stepwell"
     },
     {
       "id": "monument-uthirakosamangai-temple",
       "description": "Uthirakosamangai Temple",
-      "imageUrl": "https://images.unsplash.com/photo-1694746275918-ee610b64151c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxVdGhpcmFrb3NhbWFuZ2FpJTIwdGVtcGxlfGVufDB8fHx8MTc1ODYxNjEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/uthirakosamangai_temple.jpg",
       "imageHint": "Uthirakosamangai temple"
     }
   ]
