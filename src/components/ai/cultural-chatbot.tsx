@@ -108,6 +108,10 @@ export default function CulturalChatbot({
     }
   }
 
+  const placeholderText = monumentName === "any monument" 
+    ? "Ask about any monument..."
+    : `Ask me anything about the ${monumentName}...`
+
   return (
     <>
       <Button
@@ -183,7 +187,7 @@ export default function CulturalChatbot({
                     <FormItem className="flex-1">
                       <FormControl>
                         <Input
-                          placeholder="Ask about the Taj Mahal..."
+                          placeholder={placeholderText}
                           {...field}
                           disabled={isLoading}
                         />
