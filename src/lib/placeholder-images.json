@@ -15,7 +15,7 @@
     {
       "id": "monument-charminar",
       "description": "The Charminar monument in Hyderabad",
-      "imageUrl": "https://images.unsplash.com/photo-1681039947975-d686c57f02d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxDaGFybWluYXIlMjBIeWRlcmFiYWR8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1601121989537-750541175b95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxDaGFybWluYXIlMjBIeWRlcmFiYWR8ZW58MHx8fHwxNzU4NjExMTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "Charminar Hyderabad"
     },
     {
@@ -27,13 +27,13 @@
     {
       "id": "monument-adalaj-rudabai-vav",
       "description": "Adalaj Rudabai Vav stepwell",
-      "imageUrl": "https://images.unsplash.com/photo-1741207756239-323f65b22660?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxBZGFsYWolMjBzdGVwd2VsbHxlbnwwfHx8fDE3NTg2MTExNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/stabl-agent-testing/initial-project-images/Adalaj-Stepwell-Interior.jpg",
       "imageHint": "Adalaj stepwell"
     },
     {
       "id": "monument-adalaj-stepwell",
       "description": "Adalaj Stepwell",
-      "imageUrl": "https://images.unsplash.com/photo-1657534076033-093b5c6047df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxBZGFsYWolMjBzdGVwd2VsbCUyMGludGVyaW9yfGVufDB8fHx8MTc1ODYxMTE0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/stabl-agent-testing/initial-project-images/Adalaj-Stepwell-Interior.jpg",
       "imageHint": "Adalaj stepwell interior"
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "monument-jagannath-puri-temple",
       "description": "Jagannath Puri Temple",
-      "imageUrl": "https://images.unsplash.com/photo-1722404348790-85bf847dd863?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxKYWdhbm5hdGglMjB0ZW1wbGV8ZW58MHx8fHwxNzU4NjE2MTA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1698482813158-b01d4a0f5e13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxKYWdhbm5hdGglMjBQdXJpJTIwVGVtcGxlfGVufDB8fHx8MTc1ODYxNjEwNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "Jagannath temple"
     },
     {
