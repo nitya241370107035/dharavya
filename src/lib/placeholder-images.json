@@ -15,7 +15,7 @@
     {
       "id": "monument-charminar",
       "description": "The Charminar monument in Hyderabad",
-      "imageUrl": "https://images.unsplash.com/photo-1588134952629-51924c913516?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxDaGFybWluYXIlMjB3aXRoJTIwYmx1ZSUyMHNreXxlbnwwfHx8fDE3NTg2NjM0MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/charminar.jpg",
       "imageHint": "Charminar Hyderabad"
     },
     {
@@ -63,7 +63,7 @@
     {
       "id": "map-india",
       "description": "A stylized map of India",
-      "imageUrl": "https://images.unsplash.com/photo-1623194095292-a84534d70231?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxJbmRpYSUyMHBvbGl0aWNhbCUyMG1hcHxlbnwwfHx8fDE3NTg4Mjc4MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/indian_map.png",
       "imageHint": "India map"
     },
     {
