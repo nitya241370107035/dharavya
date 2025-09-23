@@ -1,4 +1,3 @@
-
 // src/app/trip-planner/components/trip-planner-home.tsx
 "use client";
 
@@ -134,7 +133,7 @@ export default function TripPlannerHome() {
                 <h4 className="font-semibold mb-2">Travel Mode</h4>
                 <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-wrap gap-2">
                   {(["Bus", "Train", "Car", "Flight", "Walking"] as const).map(mode => (
-                    <Label key={mode} className={`flex items-center gap-2 p-2 rounded-md border cursor-pointer ${field.value === mode ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent'}`}>
+                    <Label key={mode} className={`flex items-center gap-2 p-3 px-4 rounded-md border cursor-pointer transition-colors ${field.value === mode ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent hover:bg-muted/50'}`}>
                       <RadioGroupItem value={mode} id={`travel-${mode}`} className="sr-only"/>
                       {mode === 'Bus' && <Bus />}
                       {mode === 'Train' && <Train />}
@@ -157,7 +156,7 @@ export default function TripPlannerHome() {
                 <h4 className="font-semibold mb-2">Time Available</h4>
                 <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-wrap gap-2">
                   {(["Half-day", "Full-day", "Multiple days"] as const).map(time => (
-                     <Label key={time} className={`flex items-center gap-2 p-2 px-4 rounded-md border cursor-pointer ${field.value === time ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent'}`}>
+                     <Label key={time} className={`flex items-center gap-2 p-3 px-4 rounded-md border cursor-pointer transition-colors ${field.value === time ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent hover:bg-muted/50'}`}>
                       <RadioGroupItem value={time} id={`time-${time}`} className="sr-only"/>
                       {time}
                     </Label>
@@ -175,7 +174,7 @@ export default function TripPlannerHome() {
                 <h4 className="font-semibold mb-2">Budget Level</h4>
                 <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-wrap gap-2">
                   {(["Low", "Medium", "High"] as const).map(budget => (
-                     <Label key={budget} className={`flex items-center gap-2 p-2 px-4 rounded-md border cursor-pointer ${field.value === budget ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent'}`}>
+                     <Label key={budget} className={`flex items-center gap-2 p-3 px-4 rounded-md border cursor-pointer transition-colors ${field.value === budget ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent hover:bg-muted/50'}`}>
                       <RadioGroupItem value={budget} id={`budget-${budget}`} className="sr-only"/>
                       {budget}
                     </Label>
@@ -193,7 +192,7 @@ export default function TripPlannerHome() {
                 <h4 className="font-semibold mb-2">Interest Type</h4>
                 <div className="flex flex-wrap gap-2">
                   {(["History", "Architecture", "Fun Facts", "Photography"] as const).map(interest => (
-                     <Label key={interest} className={`flex items-center gap-2 p-2 px-3 rounded-md border cursor-pointer ${field.value?.includes(interest) ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent'}`}>
+                     <Label key={interest} className={`flex items-center gap-2 p-3 px-4 rounded-md border cursor-pointer transition-colors ${field.value?.includes(interest) ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent hover:bg-muted/50'}`}>
                       <Checkbox
                         id={`interest-${interest}`}
                         className="sr-only"

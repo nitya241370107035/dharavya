@@ -122,7 +122,7 @@ export default function DirectionsHome() {
                 <h4 className="font-semibold mb-2 text-sm">Travel Mode</h4>
                 <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex flex-wrap gap-2">
                   {(["Walking", "Driving", "Public Transport"] as const).map(mode => (
-                    <Label key={mode} className={`flex items-center gap-2 p-2 px-4 rounded-md border cursor-pointer ${field.value === mode ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent'}`}>
+                    <Label key={mode} className={`flex items-center gap-2 p-3 px-4 rounded-md border cursor-pointer transition-colors ${field.value === mode ? 'bg-primary text-primary-foreground border-primary' : 'bg-transparent hover:bg-muted/50'}`}>
                       <RadioGroupItem value={mode} id={`travel-${mode}`} className="sr-only"/>
                       {mode === 'Walking' && <Footprints />}
                       {mode === 'Driving' && <Car />}
