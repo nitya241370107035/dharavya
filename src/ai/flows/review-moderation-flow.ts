@@ -10,12 +10,12 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const ReviewModerationInputSchema = z.object({
+const ReviewModerationInputSchema = z.object({
   reviewText: z.string().describe('The text content of the user review to be moderated.'),
 });
 export type ReviewModerationInput = z.infer<typeof ReviewModerationInputSchema>;
 
-export const ReviewModerationOutputSchema = z.object({
+const ReviewModerationOutputSchema = z.object({
   decision: z.enum(['allow', 'flag', 'deny']).describe('The moderation decision. "allow" if the content is safe, "flag" for admin review, or "deny" for clearly inappropriate content.'),
   reasoning: z.string().describe('A brief explanation for the moderation decision, especially if not "allow".'),
 });
