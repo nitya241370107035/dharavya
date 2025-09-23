@@ -7,3 +7,4 @@ import '@/ai/flows/ar-interaction-guidance.ts';
 import '@/ai/flows/cultural-chatbot.ts';
 import '@/ai/flows/trip-planner.ts';
 import '@/ai/flows/trip-planner-types.ts';
+import '@/ai/flows/directions-flow.ts';

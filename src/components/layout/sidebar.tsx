@@ -30,6 +30,7 @@ import {
   PanelLeft,
   Settings,
   Briefcase,
+  Waypoints,
 } from "lucide-react";
 import AIOnboardingAgent from "../ai/ai-onboarding-agent";
 
@@ -95,6 +96,18 @@ export default function AppSidebar() {
                 <Link href="/trip-planner">
                   <Briefcase />
                   <span>Trip Planner</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+             <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === "/directions"}
+                tooltip={{ children: "Directions" }}
+              >
+                <Link href="/directions">
+                  <Waypoints />
+                  <span>Directions</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
