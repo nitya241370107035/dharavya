@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -67,10 +68,10 @@ export default function AppSidebar() {
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                isActive={pathname.startsWith("/monuments")}
+                isActive={pathname.startsWith("/explore")}
                 tooltip={{ children: "Monuments" }}
               >
-                <Link href="/">
+                <Link href="/explore">
                   <Map />
                   <span>Explore</span>
                 </Link>
