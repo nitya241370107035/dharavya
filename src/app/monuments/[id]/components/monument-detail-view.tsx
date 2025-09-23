@@ -48,13 +48,13 @@ export default function MonumentDetailView({
                 <Lightbulb className="w-4 h-4 mr-2" /> Fun Facts
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="history" className="mt-4 text-base leading-relaxed prose prose-sm max-w-none">
+            <TabsContent value="history" className="mt-4 prose prose-sm max-w-none dark:prose-invert">
                 <p>{monument.history}</p>
             </TabsContent>
-            <TabsContent value="architecture" className="mt-4 text-base leading-relaxed prose prose-sm max-w-none">
+            <TabsContent value="architecture" className="mt-4 prose prose-sm max-w-none dark:prose-invert">
                 <p>{monument.architecture}</p>
             </TabsContent>
-            <TabsContent value="fun-facts" className="mt-4 text-base leading-relaxed prose prose-sm max-w-none">
+            <TabsContent value="fun-facts" className="mt-4 prose prose-sm max-w-none dark:prose-invert">
                 <p>{monument.funFacts}</p>
             </TabsContent>
           </Tabs>
