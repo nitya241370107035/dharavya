@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
-  Lightbulb, Route, ArrowLeft, Map
+  Lightbulb, Route, ArrowLeft
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -47,7 +47,7 @@ export default function DirectionsDisplay({
               <CardTitle className="flex items-center gap-2"><Route /> Step-by-Step Directions</CardTitle>
             </CardHeader>
             <CardContent>
-                <ScrollArea className="h-96 pr-4">
+                <ScrollArea className="h-[500px] pr-4">
                     <div className="relative pl-6">
                         {route.map((item, index) => (
                         <React.Fragment key={index}>
@@ -69,17 +69,6 @@ export default function DirectionsDisplay({
           </Card>
         </div>
         <div className="space-y-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Map/> Map</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-muted">
-                        <Image src={mapImageUrl} alt="Map of the route" fill className="object-cover" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-                    </div>
-                </CardContent>
-            </Card>
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Lightbulb className="text-amber-400" /> AI Tips</CardTitle>
