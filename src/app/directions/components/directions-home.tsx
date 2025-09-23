@@ -4,7 +4,7 @@ import React from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { getDirections } from "@/ai/flows/directions-flow";
-import { DirectionsInputSchema, type DirectionsInput, type DirectionsOutput } from "@/ai/flows/directions-flow";
+import { DirectionsInputSchema, type DirectionsInput, type DirectionsOutput } from "@/ai/flows/directions-types";
 import { monuments } from "@/lib/monuments";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

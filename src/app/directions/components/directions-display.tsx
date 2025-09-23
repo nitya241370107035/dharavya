@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { type DirectionsOutput } from "@/ai/flows/directions-flow";
+import { type DirectionsOutput } from "@/ai/flows/directions-types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
