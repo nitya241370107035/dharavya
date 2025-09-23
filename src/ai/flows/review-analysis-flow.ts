@@ -10,16 +10,16 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const ReviewAnalysisInputSchema = z.object({
+const ReviewAnalysisInputSchema = z.object({
   reviewText: z.string().describe('The text content of the user review.'),
 });
-export type ReviewAnalysisInput = z.infer<typeof ReviewAnalysisInputSchema>;
+type ReviewAnalysisInput = z.infer<typeof ReviewAnalysisInputSchema>;
 
-export const ReviewAnalysisOutputSchema = z.object({
+const ReviewAnalysisOutputSchema = z.object({
   sentiment: z.enum(['Positive', 'Negative', 'Neutral']).describe('The overall sentiment of the review.'),
   reasoning: z.string().describe('A brief explanation for the sentiment classification.'),
 });
-export type ReviewAnalysisOutput = z.infer<typeof ReviewAnalysisOutputSchema>;
+type ReviewAnalysisOutput = z.infer<typeof ReviewAnalysisOutputSchema>;
 
 
 export async function analyzeReviewSentiment(input: ReviewAnalysisInput): Promise<ReviewAnalysisOutput> {
