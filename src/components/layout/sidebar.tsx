@@ -33,6 +33,7 @@ import {
   Waypoints,
 } from "lucide-react";
 import AIOnboardingAgent from "../ai/ai-onboarding-agent";
+import { ThemeToggle } from "../theme-toggle";
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -114,9 +115,9 @@ export default function AppSidebar() {
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter className="space-y-2">
-          <div className="px-2">
+          <div className="flex justify-between items-center px-2">
             <Select defaultValue="en">
-              <SelectTrigger>
+              <SelectTrigger className="w-auto">
                 <div className="flex items-center gap-2">
                   <Globe className="w-4 h-4" />
                   <SelectValue placeholder="Language" />
@@ -127,6 +128,7 @@ export default function AppSidebar() {
                 <SelectItem value="hi">Hindi</SelectItem>
               </SelectContent>
             </Select>
+            <ThemeToggle />
           </div>
           <SidebarMenu>
             <SidebarMenuItem>
