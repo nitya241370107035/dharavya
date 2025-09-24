@@ -352,7 +352,7 @@ export const monuments: Monument[] = [
     architecture: "The temple is a classic example of Kalinga architecture. It is designed in the shape of a gigantic chariot with 24 elaborately carved stone wheels, each about 10 feet in diameter, and a team of six horses. The temple is made from Khondalite rocks.",
     funFacts: "The temple is known as the 'Black Pagoda' because it was supposedly built with black granite. The 24 wheels of the chariot are sundials which can be used to calculate time accurately to a minute. The temple was declared a UNESCO World Heritage site in 1984.",
     location: { lat: 19.8876, lng: 86.0945 },
-    modelPath: "/models/taj_mahal-v1.glb", // Using placeholder model
+    modelPath: "/models/konark_model_compressed.glb",
     image: findImage("monument-konark-sun-temple"),
     multilingual: {
       hi: {
@@ -365,5 +365,7 @@ export const monuments: Monument[] = [
     }
   }
 ];
+
+    
 
     
