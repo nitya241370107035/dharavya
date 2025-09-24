@@ -38,12 +38,12 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     }
   };
 
-  // Conditionally set AR attributes for immersive models
+  // Conditionally set AR attributes for immersive models vs. placeable models
   const arProps = monument.arPlacement
-    ? { "ar-modes": "webxr", ar: true }
+    ? { ar: true, "ar-modes": "webxr" } // For immersive 360 models, only use webxr
     : {
         ar: true,
-        "ar-modes": "webxr scene-viewer quick-look",
+        "ar-modes": "webxr scene-viewer quick-look", // For placeable models
         "ar-placement": "floor",
       };
 
