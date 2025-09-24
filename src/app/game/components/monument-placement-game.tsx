@@ -69,7 +69,51 @@ type Guess = {
   distance: number;
 };
 
-// --- Component ---
+// --- Child Components ---
+
+const GameMap = ({
+  center,
+  guess,
+  correctPosition,
+  onMapClick,
+}: {
+  center: LatLngExpression;
+  guess: Guess | null;
+  correctPosition: LatLng | null;
+  onMapClick: (latlng: LatLng) => void;
+}) => {
+  const MapClickHandler = () => {
+    useMapEvents({
+      click(e) {
+        if (guess) return;
+        onMapClick(e.latlng);
+      },
+    });
+    return null;
+  };
+
+  return (
+    <MapContainer center={center} zoom={5} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      <MapClickHandler />
+      {guess && correctPosition && (
+        <>
+          <Marker position={guess.position} icon={userIcon} />
+          <Marker position={correctPosition} icon={correctIcon}>
+            <Target className="w-8 h-8 text-green-500 drop-shadow-lg animate-pulse" />
+          </Marker>
+          <Polyline positions={[guess.position, correctPosition]} color="white" dashArray="5, 10" />
+        </>
+      )}
+    </MapContainer>
+  );
+};
+
+
+// --- Main Game Component ---
 
 export default function MonumentPlacementGame() {
   const [monuments, setMonuments] = useState<Monument[]>([]);
@@ -81,7 +125,7 @@ export default function MonumentPlacementGame() {
   const [gameId, setGameId] = useState(0);
 
   const currentMonument = monuments[currentRound];
-  const correctPosition = currentMonument ? { lat: currentMonument.location.lat, lng: currentMonument.location.lng } : null;
+  const correctPosition = currentMonument ? { lat: currentMonument.location.lat, lng: currentMonument.location.lng } as LatLng : null;
 
   // --- Game State Management ---
 
@@ -100,26 +144,20 @@ export default function MonumentPlacementGame() {
   }, [startGame]);
 
 
-  // --- Map Click Handler Component ---
-  const MapClickHandler = () => {
-    useMapEvents({
-      click(e) {
-        if (guess || !currentMonument) return;
+  const handleMapClick = (latlng: LatLng) => {
+    if (!currentMonument || !correctPosition) return;
 
-        const distance = getDistance(
-          e.latlng.lat, e.latlng.lng,
-          correctPosition!.lat, correctPosition!.lng
-        );
+    const distance = getDistance(
+      latlng.lat, latlng.lng,
+      correctPosition.lat, correctPosition.lng
+    );
 
-        // Scoring logic: 500km = 0 points, 0km = 1000 points (linear scale)
-        const points = Math.max(0, Math.round(1000 - distance * 2));
+    // Scoring logic: 500km = 0 points, 0km = 1000 points (linear scale)
+    const points = Math.max(0, Math.round(1000 - distance * 2));
 
-        setGuess({ position: e.latlng, points, distance });
-        setScore(s => s + points);
-      },
-    });
-    return null;
-  }
+    setGuess({ position: latlng, points, distance });
+    setScore(s => s + points);
+  };
   
   const handleNextRound = () => {
     if (currentRound < monuments.length - 1) {
@@ -144,22 +182,13 @@ export default function MonumentPlacementGame() {
         <Card>
           <CardContent className="p-2">
             <div className="h-[75vh] w-full rounded-lg overflow-hidden bg-muted">
-                <MapContainer key={gameId} center={mapCenter} zoom={5} scrollWheelZoom={true} style={{ height: "100%", width: "100%" }}>
-                    <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    />
-                    <MapClickHandler />
-                    {guess && correctPosition && (
-                        <>
-                            <Marker position={guess.position} icon={userIcon} />
-                            <Marker position={correctPosition} icon={correctIcon}>
-                                <Target className="w-8 h-8 text-green-500 drop-shadow-lg animate-pulse" />
-                            </Marker>
-                            <Polyline positions={[guess.position, correctPosition]} color="white" dashArray="5, 10" />
-                        </>
-                    )}
-                </MapContainer>
+               <GameMap
+                  key={gameId}
+                  center={mapCenter}
+                  guess={guess}
+                  correctPosition={correctPosition}
+                  onMapClick={handleMapClick}
+                />
             </div>
           </CardContent>
         </Card>
