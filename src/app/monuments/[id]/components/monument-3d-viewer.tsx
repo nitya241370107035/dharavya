@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Camera, Download, Loader2, Play, Pause } from "lucide-react";
+import { Camera, Download, Loader2, Play, Pause, RotateCcw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
 import { generateNarrationAndAudio, type NarrationAudioOutput } from "@/ai/flows/narration-audio-flow";
@@ -145,6 +145,13 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     }
   };
 
+  const handleResetView = () => {
+    if (modelViewerRef.current) {
+      modelViewerRef.current.cameraOrbit = "0deg 75deg 2m";
+      modelViewerRef.current.cameraTarget = "auto auto auto";
+    }
+  }
+
   const renderAudioButtonIcon = () => {
     switch (narrationState) {
         case 'loading': return <Loader2 className="mr-2 h-4 w-4 animate-spin" />;
@@ -180,6 +187,8 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
                     camera-controls
                     ar
                     ar-modes="webxr"
+                    ar-placement="wall" 
+                    ar-scale="fixed"
                     shadow-intensity="1"
                     style={{ width: "100%", height: "100%", position: "absolute" }}
                     poster={monument.image.url}
@@ -203,6 +212,13 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
           <div className="absolute bottom-4 left-4 text-white pointer-events-none">
             <h3 className="font-bold text-lg">{monument.name}</h3>
           </div>
+           {isArSessionActive && isImmersiveModel && (
+            <div className="absolute top-4 right-4">
+              <Button size="icon" variant="outline" onClick={handleResetView}>
+                <RotateCcw className="h-5 w-5" />
+              </Button>
+            </div>
+          )}
         </div>
         <div className="p-2">
           <p className="text-sm text-muted-foreground mb-4">
