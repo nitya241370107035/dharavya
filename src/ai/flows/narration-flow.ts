@@ -1,4 +1,3 @@
-
 // src/ai/flows/narration-flow.ts
 'use server';
 
@@ -35,16 +34,16 @@ const prompt = ai.definePrompt({
     output: { schema: NarrationOutputSchema },
     prompt: `You are an expert storyteller and tour guide for "Monumental India". Your task is to combine the provided details about a monument into a single, engaging, and conversational narration script.
 
-    The script should flow naturally from one topic to the next. Start by introducing the monument. Then, weave together its history, its architectural marvels, and finally, share some interesting fun facts.
+The script should flow naturally from one topic to the next. Start by introducing the monument. Then, weave together its history, its architectural marvels, and finally, share some interesting fun facts.
 
-    Keep the tone friendly and informative. The script will be used for a text-to-speech feature in an AR app.
+Keep the tone friendly and informative. The script will be used for a text-to-speech feature in an AR app.
 
-    Monument Name: {{{name}}}
-    History: {{{history}}}
-    Architecture: {{{architecture}}}
-    Fun Facts: {{{funFacts}}}
+Monument Name: {{{name}}}
+History: {{{history}}}
+Architecture: {{{architecture}}}
+Fun Facts: {{{funFacts}}}
 
-    Combine these points into a single, cohesive paragraph for the narration script.
+Combine these points into a single, cohesive paragraph for the narration script.
     `,
 });
 
