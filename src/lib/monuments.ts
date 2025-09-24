@@ -132,10 +132,9 @@ export const monuments: Monument[] = [
     architecture: "An exquisite example of Indo-Islamic architecture, the stepwell is five stories deep and octagonal in plan at the top. It is intricately carved with floral and geometric patterns, as well as figures of deities and mythological scenes. The structure was designed to provide access to water while also serving as a cool, shaded resting place for travelers and locals. The temperature inside is noticeably cooler than the outside.",
     funFacts: "The stepwell is one of the few in Gujarat with three entrance staircases. The walls are covered in carvings of daily life, such as women churning butter, as well as cosmic symbolism. It is believed that the sunlight does not touch the steps of the well for any significant period during the day, keeping the water cool.",
     location: { lat: 23.1673, lng: 72.5796 },
-    modelPath: "/models/adalaj_rudabai_vav-v1.glb",
+    modelPath: "/models/taj_mahal-v1.glb",
     image: findImage("monument-adalaj-rudabai-vav"),
     multilingual: { hi: { name: "अडलाज रुदाबाई वाव", summary: "अहमदाबाद शहर के पास, गुजरात राज्य के गांधीनगर जिले में, अडलाज गाँव में एक बावड़ी।", history: "बावड़ी का निर्माण 1498 में राणा वीर सिंह की पत्नी रानी रुदाबाई ने उनकी याद में करवाया था।", architecture: "यह भारतीय वास्तुकला का एक उदाहरण है, जिसमें जटिल नक्काशी और पांच मंजिलें हैं।", funFacts: "यह भारत की सबसे खूबसूरत बावड़ियों में से एक है।" } },
-    arPlacement: "wall",
   },
   {
     id: "adalaj-stepwell",
@@ -337,7 +336,7 @@ export const monuments: Monument[] = [
     multilingual: {
       hi: {
         name: 'उत्तरकोसमंगई मंदिर',
-        summary: 'तमिलनाडु के रामनाथपुरम जिले में एक प्राचीन शिव मंदिर, जो अपनी आदमकद पन्ने की नटराज प्रतिमा के लिए प्रसिद्ध है।',
+        summary: 'तमिलनाडु के रामनाथपुरम जिले में एक प्राचीन शिव मंदिर, जो अपनी आदमकद पन्ने की नटराज प्रतिमा के لیے प्रसिद्ध है।',
         history: 'माना जाता है कि यह मंदिर 3,000 से अधिक वर्षों से अस्तित्व में है, जिसका उल्लेख प्राचीन तमिल साहित्य में मिलता है। यह दक्षिण भारत के सबसे प्रतिष्ठित शिव मंदिरों में से एक है।',
         architecture: 'मंदिर क्लासिक द्रविड़ वास्तुकला को प्रदर्शित करता है जिसमें एक ऊंचा गोपुरम (प्रवेश द्वार टॉवर), जटिल नक्काशी और एक बड़ा मंदिर टैंक है।',
         funFacts: 'मंदिर में एक ही पन्ने से उकेरी गई नटराज (शिव का नृत्य रूप) की एक दुर्लभ, पांच फुट ऊंची प्रतिमा है। इस मूर्ति को साल के अधिकांश समय चंदन के लेप से ढक कर रखा जाता है।',
@@ -365,6 +364,8 @@ export const monuments: Monument[] = [
     }
   }
 ];
+
+    
 
     
 
