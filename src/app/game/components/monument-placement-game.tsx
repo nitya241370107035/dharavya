@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { monuments as allMonuments, type Monument } from "@/lib/monuments";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -78,6 +78,7 @@ export default function MonumentPlacementGame() {
   const [guess, setGuess] = useState<Guess | null>(null);
   const [isGameOver, setGameOver] = useState(false);
   const [isClient, setIsClient] = useState(false);
+  const [gameId, setGameId] = useState(0);
 
   const currentMonument = monuments[currentRound];
   const correctPosition = currentMonument ? { lat: currentMonument.location.lat, lng: currentMonument.location.lng } : null;
@@ -85,6 +86,7 @@ export default function MonumentPlacementGame() {
   // --- Game State Management ---
 
   const startGame = useCallback(() => {
+    setGameId(id => id + 1);
     setMonuments(shuffleArray([...allMonuments]));
     setCurrentRound(0);
     setScore(0);
@@ -142,7 +144,7 @@ export default function MonumentPlacementGame() {
         <Card>
           <CardContent className="p-2">
             <div className="h-[75vh] w-full rounded-lg overflow-hidden bg-muted">
-                <MapContainer center={mapCenter} zoom={5} scrollWheelZoom={true} style={{ height: "100%", width: "100%" }}>
+                <MapContainer key={gameId} center={mapCenter} zoom={5} scrollWheelZoom={true} style={{ height: "100%", width: "100%" }}>
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
