@@ -83,28 +83,35 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     }
   };
 
-  const handlePlayNarration = async () => {
-    if (narrationAudio && audioRef.current) {
-      if (narrationState === 'paused') {
+  const handlePlayPauseNarration = async () => {
+    if (narrationState === 'playing') {
+      handlePauseNarration();
+      return;
+    }
+
+    if (narrationState === 'paused' && audioRef.current) {
         audioRef.current.play();
         setNarrationState('playing');
-      }
-      return;
+        return;
     }
 
     setNarrationState('loading');
     try {
-      // 1. Generate narration script
-      const narrationResult = await generateNarration({
-        name: monument.name,
-        history: monument.history,
-        architecture: monument.architecture,
-        funFacts: monument.funFacts,
-      });
-      setNarrationScript(narrationResult.script);
+      let script = narrationScript;
+      if (!script) {
+        // 1. Generate narration script if it doesn't exist
+        const narrationResult = await generateNarration({
+          name: monument.name,
+          history: monument.history,
+          architecture: monument.architecture,
+          funFacts: monument.funFacts,
+        });
+        script = narrationResult.script;
+        setNarrationScript(script);
+      }
 
       // 2. Convert script to speech
-      const ttsResult = await textToSpeech({ text: narrationResult.script });
+      const ttsResult = await textToSpeech({ text: script! });
       setNarrationAudio(ttsResult.audio);
       setNarrationState('playing');
     } catch (error) {
@@ -131,17 +138,16 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
       audioRef.current.currentTime = 0;
     }
     setNarrationState('idle');
-    setNarrationAudio(null);
-    setNarrationScript(null);
   };
   
   const isImmersiveModel = monument.arPlacement === 'wall';
 
   useEffect(() => {
     if (narrationAudio && audioRef.current) {
+      audioRef.current.src = narrationAudio;
       audioRef.current.play();
       audioRef.current.onended = () => {
-        setNarrationState('idle');
+        handleStopNarration();
       }
     }
   }, [narrationAudio]);
@@ -182,7 +188,7 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
           <div className="absolute bottom-4 left-4 text-white pointer-events-none">
             <h3 className="font-bold text-lg">{monument.name}</h3>
           </div>
-           {isArSessionActive && narrationScript && narrationState !== 'idle' && (
+           {narrationScript && (narrationState === 'playing' || narrationState === 'paused') && (
             <div className="absolute bottom-4 inset-x-4 p-2 bg-black/50 text-white text-xs rounded-lg text-center pointer-events-none">
               <p>{narrationScript}</p>
             </div>
@@ -202,25 +208,23 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
             >
               <Camera className="mr-2 h-4 w-4" /> Place in AR
             </Button>
-            {isArSessionActive && (
-              <Button
-                variant="outline"
-                onClick={() => {
-                  if (narrationState === 'playing') handlePauseNarration();
-                  else handlePlayNarration();
-                }}
-                disabled={narrationState === 'loading'}
-              >
-                {narrationState === 'loading' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {narrationState === 'playing' && <Pause className="mr-2 h-4 w-4" />}
-                {narrationState !== 'playing' && <Headphones className="mr-2 h-4 w-4" />}
-                {narrationState === 'idle' && 'Listen'}
-                {narrationState === 'loading' && 'Loading...'}
-                {narrationState === 'playing' && 'Pause'}
-                {narrationState === 'paused' && 'Resume'}
-              </Button>
-            )}
-             {narrationAudio && <audio ref={audioRef} src={narrationAudio} />}
+            
+            <Button
+              variant="outline"
+              onClick={handlePlayPauseNarration}
+              disabled={narrationState === 'loading'}
+            >
+              {narrationState === 'loading' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {narrationState === 'playing' ? <Pause className="mr-2 h-4 w-4" /> : <Headphones className="mr-2 h-4 w-4" />}
+              
+              {narrationState === 'idle' && 'Audio Guide'}
+              {narrationState === 'loading' && 'Loading...'}
+              {narrationState === 'playing' && 'Pause Guide'}
+              {narrationState === 'paused' && 'Resume Guide'}
+            </Button>
+            
+             {narrationAudio && <audio ref={audioRef} />}
+
             <Button
               variant="outline"
               onClick={() => {
