@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Camera, Download, Loader2, Play, Pause, Square } from "lucide-react";
+import { Camera, Download, Loader2, Play, Pause } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
 import { generateNarrationAndAudio, type NarrationAudioOutput } from "@/ai/flows/narration-audio-flow";
