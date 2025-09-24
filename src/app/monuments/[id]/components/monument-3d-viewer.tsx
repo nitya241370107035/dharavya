@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Camera, Download, Headphones, Loader2, Pause, Play } from "lucide-react";
+import { Camera, Download, Headphones, Loader2, Pause, Play, Square } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
 import { textToSpeech } from "@/ai/flows/tts-flow";
@@ -215,12 +215,22 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
               disabled={narrationState === 'loading'}
             >
               {narrationState === 'loading' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {narrationState === 'playing' ? <Pause className="mr-2 h-4 w-4" /> : <Headphones className="mr-2 h-4 w-4" />}
+              {narrationState === 'playing' && <Pause className="mr-2 h-4 w-4" />}
+              {narrationState === 'paused' && <Play className="mr-2 h-4 w-4" />}
+              {narrationState === 'idle' && <Headphones className="mr-2 h-4 w-4" />}
               
               {narrationState === 'idle' && 'Audio Guide'}
               {narrationState === 'loading' && 'Loading...'}
               {narrationState === 'playing' && 'Pause Guide'}
               {narrationState === 'paused' && 'Resume Guide'}
+            </Button>
+
+             <Button
+              variant="outline"
+              onClick={handleStopNarration}
+              disabled={narrationState === 'idle' || narrationState === 'loading'}
+            >
+              <Square className="mr-2 h-4 w-4" /> Stop Guide
             </Button>
             
              {narrationAudio && <audio ref={audioRef} />}
