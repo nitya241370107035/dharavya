@@ -8,8 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Camera, Download, Headphones, Loader2, Pause, Play, Square } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
-import { textToSpeech } from "@/ai/flows/tts-flow";
-import { generateNarration } from "@/ai/flows/narration-flow";
+import { generateNarrationAndAudio } from "@/ai/flows/narration-audio-flow";
 
 export default function Monument3DViewer({ monument }: { monument: Monument }) {
   const { toast } = useToast();
@@ -97,23 +96,25 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
 
     setNarrationState('loading');
     try {
-      let script = narrationScript;
-      if (!script) {
-        // 1. Generate narration script if it doesn't exist
-        const narrationResult = await generateNarration({
-          name: monument.name,
-          history: monument.history,
-          architecture: monument.architecture,
-          funFacts: monument.funFacts,
-        });
-        script = narrationResult.script;
-        setNarrationScript(script);
+      // If we already have the audio, just play it.
+      if (narrationAudio && audioRef.current) {
+        audioRef.current.play();
+        setNarrationState('playing');
+        return;
       }
+      
+      // Generate script and audio in one go
+      const result = await generateNarrationAndAudio({
+        name: monument.name,
+        history: monument.history,
+        architecture: monument.architecture,
+        funFacts: monument.funFacts,
+      });
 
-      // 2. Convert script to speech
-      const ttsResult = await textToSpeech({ text: script! });
-      setNarrationAudio(ttsResult.audio);
+      setNarrationScript(result.script);
+      setNarrationAudio(result.audio);
       setNarrationState('playing');
+
     } catch (error) {
       console.error("Failed to generate narration:", error);
       toast({
@@ -144,7 +145,9 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
 
   useEffect(() => {
     if (narrationAudio && audioRef.current) {
-      audioRef.current.src = narrationAudio;
+      if (audioRef.current.src !== narrationAudio) {
+        audioRef.current.src = narrationAudio;
+      }
       audioRef.current.play();
       audioRef.current.onended = () => {
         handleStopNarration();
