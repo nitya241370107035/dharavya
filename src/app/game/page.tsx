@@ -1,5 +1,10 @@
 import AppLayout from "@/components/layout/app-layout";
-import MonumentPlacementGame from "./components/monument-placement-game";
+import dynamic from "next/dynamic";
+
+const MonumentPlacementGame = dynamic(
+    () => import("./components/monument-placement-game"),
+    { ssr: false }
+);
 
 export default function GamePage() {
   return (

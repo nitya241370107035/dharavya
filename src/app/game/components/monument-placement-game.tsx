@@ -4,12 +4,34 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Image from "next/image";
 import { monuments as allMonuments, type Monument } from "@/lib/monuments";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Trophy, MapPin, Target } from "lucide-react";
-import { cn, } from "@/lib/utils";
+import { RefreshCw, Trophy, Target } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { MapContainer, TileLayer, Marker, useMapEvents, Polyline } from "react-leaflet";
+import type { LatLngExpression, LatLng } from "leaflet";
+import L from "leaflet";
+
+// --- Leaflet Icon Setup ---
+const userIcon = new L.Icon({
+  iconUrl: '/user-pin.svg', // You might need to create this SVG icon
+  iconRetinaUrl: '/user-pin.svg',
+  iconSize: [35, 45],
+  iconAnchor: [17, 45],
+  popupAnchor: [0, -45],
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+  shadowSize: [41, 41]
+});
+
+const correctIcon = new L.Icon({
+  iconUrl: '/correct-pin.svg', // You might need to create this SVG icon
+  iconRetinaUrl: '/correct-pin.svg',
+  iconSize: [35, 45],
+  iconAnchor: [17, 45],
+  popupAnchor: [0, -45],
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+  shadowSize: [41, 41]
+});
 
 
 // --- Helper Functions ---
@@ -26,24 +48,23 @@ const shuffleArray = (array: any[]) => {
   return array;
 }
 
-// Convert lat/lng to pixel coordinates (approximated for India map)
-// Note: This is a simplified linear mapping and not a proper projection.
-// It assumes the provided map image covers these lat/lng bounds.
-const MAP_BOUNDS = {
-    lat: { min: 8, max: 37 }, // Approx lat range for India
-    lng: { min: 68, max: 98 }, // Approx lng range for India
-};
-const latLngToPercent = (lat: number, lng: number) => {
-    const y = 100 - ((lat - MAP_BOUNDS.lat.min) / (MAP_BOUNDS.lat.max - MAP_BOUNDS.lat.min)) * 100;
-    const x = ((lng - MAP_BOUNDS.lng.min) / (MAP_BOUNDS.lng.max - MAP_BOUNDS.lng.min)) * 100;
-    return { x, y };
-};
+// Haversine formula to calculate distance between two lat/lng points
+const getDistance = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+  const R = 6371; // Radius of the Earth in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a =
+    0.5 - Math.cos(dLat) / 2 +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+    (1 - Math.cos(dLon)) / 2;
+  return R * 2 * Math.asin(Math.sqrt(a));
+}
 
 
 // --- Types ---
 
 type Guess = {
-  position: { x: number; y: number };
+  position: LatLng;
   points: number;
   distance: number;
 };
@@ -56,10 +77,10 @@ export default function MonumentPlacementGame() {
   const [score, setScore] = useState(0);
   const [guess, setGuess] = useState<Guess | null>(null);
   const [isGameOver, setGameOver] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
-  const mapInfo = useMemo(() => PlaceHolderImages.find(p => p.id === 'map-india'), []);
   const currentMonument = monuments[currentRound];
-  const correctPosition = currentMonument ? latLngToPercent(currentMonument.location.lat, currentMonument.location.lng) : null;
+  const correctPosition = currentMonument ? { lat: currentMonument.location.lat, lng: currentMonument.location.lng } : null;
 
   // --- Game State Management ---
 
@@ -72,29 +93,31 @@ export default function MonumentPlacementGame() {
   }, []);
 
   useEffect(() => {
+    setIsClient(true);
     startGame();
   }, [startGame]);
 
 
-  // --- Event Handlers ---
+  // --- Map Click Handler Component ---
+  const MapClickHandler = () => {
+    useMapEvents({
+      click(e) {
+        if (guess || !currentMonument) return;
 
-  const handleMapClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (guess || !currentMonument) return; // Don't allow new guess in the same round
+        const distance = getDistance(
+          e.latlng.lat, e.latlng.lng,
+          correctPosition!.lat, correctPosition!.lng
+        );
 
-    const mapRect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - mapRect.left) / mapRect.width) * 100;
-    const y = ((e.clientY - mapRect.top) / mapRect.height) * 100;
+        // Scoring logic: 500km = 0 points, 0km = 1000 points (linear scale)
+        const points = Math.max(0, Math.round(1000 - distance * 2));
 
-    const dx = x - correctPosition!.x;
-    const dy = y - correctPosition!.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-
-    // Scoring logic: closer is better. Max points = 100.
-    const points = Math.max(0, Math.round(100 - distance * 5));
-
-    setGuess({ position: { x, y }, points, distance });
-    setScore(s => s + points);
-  };
+        setGuess({ position: e.latlng, points, distance });
+        setScore(s => s + points);
+      },
+    });
+    return null;
+  }
   
   const handleNextRound = () => {
     if (currentRound < monuments.length - 1) {
@@ -107,48 +130,34 @@ export default function MonumentPlacementGame() {
 
   // --- Render Logic ---
 
-  if (monuments.length === 0) {
+  if (!isClient || monuments.length === 0) {
     return null; // or a loading state
   }
+
+  const mapCenter: LatLngExpression = [22, 79]; // Center of India
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2">
         <Card>
           <CardContent className="p-2">
-            <div
-              className={cn("relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-muted", !guess && "cursor-crosshair")}
-              onClick={handleMapClick}
-            >
-              {mapInfo && <Image src={mapInfo.imageUrl} alt="Satellite map of India" fill className="object-cover" data-ai-hint={mapInfo.imageHint} />}
-              
-              {/* Display user's guess */}
-              {guess && (
-                 <div className="absolute transform -translate-x-1/2 -translate-y-1/2" style={{ left: `${guess.position.x}%`, top: `${guess.position.y}%` }}>
-                    <MapPin className={cn("w-8 h-8 drop-shadow-lg", guess.points > 0 ? 'text-blue-500' : 'text-red-600')} />
-                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 bg-background/80 text-foreground text-xs px-2 py-1 rounded-md">Your Guess</span>
-                 </div>
-              )}
-              
-               {/* Display correct answer after guess */}
-              {guess && correctPosition && (
-                 <>
-                    <div className="absolute transform -translate-x-1/2 -translate-y-1/2" style={{ left: `${correctPosition.x}%`, top: `${correctPosition.y}%` }}>
-                        <Target className="w-8 h-8 text-green-500 drop-shadow-lg animate-pulse" />
-                        <span className="absolute -top-6 left-1/2 -translate-x-1/2 bg-background/80 text-foreground text-xs px-2 py-1 rounded-md">Correct</span>
-                    </div>
-                     {/* Line connecting guess and answer */}
-                    <svg className="absolute top-0 left-0 w-full h-full pointer-events-none">
-                        <line 
-                            x1={`${guess.position.x}%`} y1={`${guess.position.y}%`}
-                            x2={`${correctPosition.x}%`} y2={`${correctPosition.y}%`}
-                            stroke="rgba(255, 255, 255, 0.7)"
-                            strokeWidth="2"
-                            strokeDasharray="5,5"
-                        />
-                    </svg>
-                 </>
-              )}
+            <div className="h-[75vh] w-full rounded-lg overflow-hidden bg-muted">
+                <MapContainer center={mapCenter} zoom={5} scrollWheelZoom={true} style={{ height: "100%", width: "100%" }}>
+                    <TileLayer
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    />
+                    <MapClickHandler />
+                    {guess && correctPosition && (
+                        <>
+                            <Marker position={guess.position} icon={userIcon} />
+                            <Marker position={correctPosition} icon={correctIcon}>
+                                <Target className="w-8 h-8 text-green-500 drop-shadow-lg animate-pulse" />
+                            </Marker>
+                            <Polyline positions={[guess.position, correctPosition]} color="white" dashArray="5, 10" />
+                        </>
+                    )}
+                </MapContainer>
             </div>
           </CardContent>
         </Card>
@@ -193,7 +202,7 @@ export default function MonumentPlacementGame() {
                     {guess ? (
                         <div className="p-4 bg-muted/50 rounded-lg text-center space-y-3">
                             <p className="text-lg font-bold">You scored {guess.points} points!</p>
-                            <p className="text-sm text-muted-foreground">Your guess was {guess.distance.toFixed(1)} units away.</p>
+                            <p className="text-sm text-muted-foreground">Your guess was {guess.distance.toFixed(1)} km away.</p>
                             <Button onClick={handleNextRound} className="w-full">
                                 {currentRound === monuments.length - 1 ? 'Finish Game' : 'Next Round'}
                             </Button>
