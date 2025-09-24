@@ -63,7 +63,7 @@
     {
       "id": "map-india",
       "description": "A satellite map of India without labels",
-      "imageUrl": "https://images.unsplash.com/photo-1536430291604-5e07b05f0592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzYXRlbGxpdGUlMjBtYXB8ZW58MHx8fHwxNzU4NTk5MTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1594883492137-1517406f5044?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXRlbGxpdGUlMjBtYXAlMjBvZiUyMGluZGlhfGVufDB8fHx8MTcyNzA4NjQyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "satellite map"
     },
     {
