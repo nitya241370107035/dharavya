@@ -124,6 +124,30 @@ export const monuments: Monument[] = [
       },
     },
   },
+    {
+    id: "konark-sun-temple",
+    name: "Konark Sun Temple",
+    summary:
+      "A 13th-century CE Sun temple at Konark on the coastline of Odisha, India. A UNESCO World Heritage Site, it is a monumental representation of the sun god Surya's chariot.",
+    history:
+      "Built in the 13th century by King Narasimhadeva I of the Eastern Ganga dynasty, the temple was conceived as a gigantic chariot for the sun god, Surya. The construction took over 12 years and involved 1,200 artisans. The temple was so grand that its magnetic vimana was said to draw ships ashore. It fell into disuse and was heavily damaged over the centuries, but its ruins remain a masterpiece of architecture.",
+    architecture:
+      "The temple is designed in the shape of a colossal chariot with 24 intricately carved stone wheels, each about 12 feet in diameter, and drawn by a set of seven horses. It is a classic example of Kalinga architecture. The temple is oriented to the east so that the first rays of the rising sun strike the main entrance. The carvings on the wheels and the temple walls depict scenes of daily life, mythological creatures, and intricate floral patterns.",
+    funFacts:
+      "The 24 wheels of the chariot are not just decorative; they are sundials that can be used to calculate time accurately to the minute. The seven horses represent the seven days of the week. The name 'Konark' is derived from the Sanskrit words 'Kona' (corner) and 'Arka' (sun). The temple is often referred to as the 'Black Pagoda' by European sailors, in contrast to the 'White Pagoda' of the Jagannath Temple in Puri.",
+    location: { lat: 19.8876, lng: 86.0945 },
+    modelPath: "/models/konark_sun_temple-v1.glb",
+    image: findImage("monument-konark-sun-temple"),
+    multilingual: {
+      hi: {
+        name: "कोणार्क सूर्य मंदिर",
+        summary: "ओडिशा, भारत के तट पर कोणार्क में 13वीं शताब्दी का सूर्य मंदिर। यह सूर्य देव सूर्य के रथ का एक स्मारकीय प्रतिनिधित्व है।",
+        history: "13वीं शताब्दी में पूर्वी गंगा राजवंश के राजा नरसिंहदेव प्रथम द्वारा निर्मित, मंदिर की कल्पना सूर्य देव, सूर्य के लिए एक विशाल रथ के रूप में की गई थी। निर्माण में 12 साल लगे और इसमें 1,200 कारीगर शामिल थे।",
+        architecture: "मंदिर को एक विशाल रथ के आकार में डिजाइन किया गया है जिसमें 24 जटिल रूप से नक्काशीदार पत्थर के पहिये हैं, प्रत्येक का व्यास लगभग 12 फीट है, और इसे सात घोड़ों के एक सेट द्वारा खींचा जाता है।",
+        funFacts: "रथ के 24 पहिये केवल सजावटी नहीं हैं; वे धूपघड़ी हैं जिनका उपयोग मिनट तक सटीक रूप से समय की गणना करने के लिए किया जा सकता है। सात घोड़े सप्ताह के सात दिनों का प्रतिनिधित्व करते हैं।",
+      },
+    },
+  },
   {
     id: "adalaj-rudabai-vav",
     name: "Adalaj Rudabai Vav",
@@ -345,3 +369,5 @@ export const monuments: Monument[] = [
     },
   }
 ];
+
+    

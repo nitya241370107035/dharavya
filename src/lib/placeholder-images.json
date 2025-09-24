@@ -25,6 +25,12 @@
       "imageHint": "Hampi chariot"
     },
     {
+      "id": "monument-konark-sun-temple",
+      "description": "Konark Sun Temple in Odisha",
+      "imageUrl": "/images/konark_sun_temple.jpg",
+      "imageHint": "Konark temple"
+    },
+    {
       "id": "monument-adalaj-rudabai-vav",
       "description": "Adalaj Rudabai Vav stepwell",
       "imageUrl": "/images/adalaj_rudabai_vav.jpg",
