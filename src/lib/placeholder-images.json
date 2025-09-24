@@ -111,7 +111,7 @@
     {
       "id": "monument-konark-sun-temple",
       "description": "Konark Sun Temple",
-      "imageUrl": "https://images.unsplash.com/photo-1639980290886-6bdd61c7582b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxLb25hcmslMjB0ZW1wbGV8ZW58MHx8fHwxNzU4NzE2ODA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "/images/konark.jpg",
       "imageHint": "Konark temple"
     }
   ]
