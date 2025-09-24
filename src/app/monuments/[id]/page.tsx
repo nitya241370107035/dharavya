@@ -11,7 +11,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default function MonumentPage({ params }: { params: { id: string } }) {
+export default async function MonumentPage({ params }: { params: { id: string } }) {
   const monument = monuments.find((m) => m.id === params.id);
 
   if (!monument) {
