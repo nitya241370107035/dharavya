@@ -13,6 +13,7 @@ import { generateNarrationAndAudio, type NarrationAudioOutput } from "@/ai/flows
 import * as THREE from 'three';
 import { ARButton } from 'three/examples/jsm/webxr/ARButton.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 
@@ -124,6 +125,7 @@ const ImmersiveArViewer = ({ monument, onAudioGuide, narrationState, onResetView
     const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
     const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
     const controlsRef = useRef<OrbitControls | null>(null);
+    const { toast } = useToast();
 
     useEffect(() => {
         const mountNode = mountRef.current;
@@ -168,8 +170,15 @@ const ImmersiveArViewer = ({ monument, onAudioGuide, narrationState, onResetView
         controls.target.set(0, 0, 0);
         controlsRef.current = controls;
 
+        // --- DRACO Loader ---
+        const dracoLoader = new DRACOLoader();
+        // Use a CDN to load the DRACO decoder files
+        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
+        dracoLoader.setDecoderConfig({ type: 'js' });
+
         // --- Load GLB Model ---
         const loader = new GLTFLoader();
+        loader.setDRACOLoader(dracoLoader); // Add this line
         loader.load(monument.modelPath, (gltf) => {
             const model = gltf.scene;
             
@@ -185,7 +194,7 @@ const ImmersiveArViewer = ({ monument, onAudioGuide, narrationState, onResetView
             scene.add(model);
         }, undefined, (error) => {
             console.error('An error happened while loading the model:', error);
-            useToast().toast({
+            toast({
                 variant: 'destructive',
                 title: 'Model Load Error',
                 description: 'Could not load the 3D model for this experience.'
@@ -227,7 +236,7 @@ const ImmersiveArViewer = ({ monument, onAudioGuide, narrationState, onResetView
             controls.dispose();
         };
 
-    }, [monument.modelPath]);
+    }, [monument.modelPath, toast]);
 
     const renderAudioButtonIcon = () => {
         switch (narrationState) {
@@ -284,7 +293,7 @@ const ImmersiveArViewer = ({ monument, onAudioGuide, narrationState, onResetView
                     <Button
                         variant="outline"
                         onClick={() => {
-                            useToast().toast({
+                            toast({
                             title: "Downloading...",
                             description: "This is a placeholder for the download feature.",
                             });
