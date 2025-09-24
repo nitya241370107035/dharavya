@@ -48,6 +48,7 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
               camera-controls
               ar
               ar-modes="webxr scene-viewer quick-look"
+              ar-placement={monument.arPlacement}
               shadow-intensity="1"
               style={{ width: "100%", height: "100%", position: "absolute" }}
               poster={monument.image.url}

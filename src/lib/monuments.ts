@@ -26,6 +26,7 @@ export type Monument = {
       funFacts: string;
     };
   };
+  arPlacement?: 'floor' | 'wall';
 };
 
 const findImage = (id: string) => {
@@ -134,6 +135,7 @@ export const monuments: Monument[] = [
     modelPath: "/models/adalaj_rudabai_vav-v1.glb",
     image: findImage("monument-adalaj-rudabai-vav"),
     multilingual: { hi: { name: "अडलाज रुदाबाई वाव", summary: "अहमदाबाद शहर के पास, गुजरात राज्य के गांधीनगर जिले में, अडलाज गाँव में एक बावड़ी।", history: "बावड़ी का निर्माण 1498 में राणा वीर सिंह की पत्नी रानी रुदाबाई ने उनकी याद में करवाया था।", architecture: "यह भारतीय वास्तुकला का एक उदाहरण है, जिसमें जटिल नक्काशी और पांच मंजिलें हैं।", funFacts: "यह भारत की सबसे खूबसूरत बावड़ियों में से एक है।" } },
+    arPlacement: "wall",
   },
   {
     id: "adalaj-stepwell",
@@ -146,6 +148,7 @@ export const monuments: Monument[] = [
     modelPath: "/models/adalaj_stepwell-v1.glb",
     image: findImage("monument-adalaj-stepwell"),
     multilingual: { hi: { name: "अडलाज बावड़ी", summary: "अडलाज, गुजरात के गाँव में बावड़ी का एक और दृश्य।", history: "1498 में निर्मित, यह यात्रियों और तीर्थयात्रियों के लिए एक विश्राम स्थल के रूप में कार्य करता था।", architecture: "बावड़ी के शीर्ष पर एक अद्वितीय अष्टकोणीय संरचना है।", funFacts: "कहा जाता है कि बावड़ी के अंदर का तापमान बाहर की तुलना में लगभग 5 डिग्री कम है।" } },
+    arPlacement: "wall",
   },
   {
     id: "bada-bagh-cenotaph",
@@ -158,6 +161,7 @@ export const monuments: Monument[] = [
     modelPath: "/models/bada_bagh_cenotaph-v1.glb",
     image: findImage("monument-bada-bagh-cenotaph"),
     multilingual: { hi: { name: "बड़ा बाग सेनोटाफ", summary: "राजस्थान में जैसलमेर राज्य के महाराजाओं के सेनोटाफ के साथ एक उद्यान परिसर।", history: "पहला सेनोटाफ 16वीं शताब्दी में जय सिंह द्वितीय के लिए बनाया गया था।", architecture: "सेनोटाफ पीले बलुआ पत्थर से बने हैं और इनमें जटिल रूप से नक्काशीदार छतरियां (गुंबद) हैं।", funFacts: "बड़ा बाग का अर्थ हिंदी में 'बड़ा बगीचा' है।" } },
+    arPlacement: "wall",
   },
   {
     id: "ellora-caves",
@@ -214,6 +218,7 @@ export const monuments: Monument[] = [
         funFacts: 'प्राचीन भारत में इस तरह की बावड़ियाँ महत्वपूर्ण सामाजिक और धार्मिक केंद्र थीं, खासकर महिलाओं के लिए।',
       },
     },
+    arPlacement: "wall",
   },
   {
     id: 'jagannath-puri-temple',
@@ -254,6 +259,7 @@ export const monuments: Monument[] = [
         funFacts: 'कई पुरानी बावड़ियों के विपरीत, जेठाभाई नी वाव पत्थर के अलावा ईंट और चूने के गारे का उपयोग करके बनाया गया था।',
       },
     },
+    arPlacement: "wall",
   },
   {
     id: 'modhera-sun-temple',
@@ -274,6 +280,7 @@ export const monuments: Monument[] = [
         funFacts: 'मंदिर को इस तरह से डिजाइन किया गया है कि विषुव पर सूर्य की पहली किरणें सूर्य की छवि पर पड़ें। अब यहां कोई पूजा नहीं की जाती है।',
       },
     },
+    arPlacement: "wall",
   },
   {
     id: 'neemrana-stepwell',
@@ -294,6 +301,7 @@ export const monuments: Monument[] = [
         funFacts: 'यह बावड़ी भारत में अपनी तरह की सबसे गहरी और सबसे बड़ी बावड़ियों में से एक है, जो अपने समय की उन्नत इंजीनियरिंग को प्रदर्शित करती है।',
       },
     },
+    arPlacement: "wall",
   },
   {
     id: 'rajon-ki-baoli',
@@ -314,6 +322,7 @@ export const monuments: Monument[] = [
         funFacts: 'इसे दिल्ली में एक छिपा हुआ रत्न माना जाता है, जो शहर की हलचल से एक शांतिपूर्ण वापसी प्रदान करता है।',
       },
     },
+    arPlacement: "wall",
   },
   {
     id: 'uthirakosamangai-temple',
