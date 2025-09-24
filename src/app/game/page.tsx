@@ -1,12 +1,8 @@
+
 "use client";
 
 import AppLayout from "@/components/layout/app-layout";
-import dynamic from "next/dynamic";
-
-const MonumentPlacementGame = dynamic(
-    () => import("./components/monument-placement-game"),
-    { ssr: false }
-);
+import MonumentPlacementGame from "./components/monument-placement-game";
 
 export default function GamePage() {
   return (
@@ -16,7 +12,7 @@ export default function GamePage() {
           Place the Monument
         </h1>
         <p className="text-muted-foreground mb-6">
-          A monument will be shown. Click its location on the map to score points. The closer you are, the more you score!
+          The game is currently undergoing maintenance.
         </p>
         <MonumentPlacementGame />
       </div>
