@@ -9,7 +9,7 @@ export default function GamePage() {
           Place the Monument
         </h1>
         <p className="text-muted-foreground mb-6">
-          Drag and drop the monuments onto their correct locations on the map to score points.
+          A monument will be shown. Click its location on the map to score points. The closer you are, the more you score!
         </p>
         <MonumentPlacementGame />
       </div>

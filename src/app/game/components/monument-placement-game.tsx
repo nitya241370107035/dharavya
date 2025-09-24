@@ -1,103 +1,154 @@
+
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Image from "next/image";
-import { monuments, type Monument } from "@/lib/monuments";
+import { monuments as allMonuments, type Monument } from "@/lib/monuments";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Trophy } from "lucide-react";
-import { cn } from "@/lib/utils";
-import {
-  Table,
-  TableHeader,
-  TableRow,
-  TableHead,
-  TableBody,
-  TableCell,
-} from "@/components/ui/table";
+import { RefreshCw, Trophy, MapPin, Target } from "lucide-react";
+import { cn, } from "@/lib/utils";
+import { Progress } from "@/components/ui/progress";
 
-type PlacedMonument = {
-  monument: Monument;
+
+// --- Helper Functions ---
+
+// Shuffle array to randomize monument order
+const shuffleArray = (array: any[]) => {
+  let currentIndex = array.length, randomIndex;
+  while (currentIndex !== 0) {
+    randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+    [array[currentIndex], array[randomIndex]] = [
+      array[randomIndex], array[currentIndex]];
+  }
+  return array;
+}
+
+// Convert lat/lng to pixel coordinates (approximated for India map)
+// Note: This is a simplified linear mapping and not a proper projection.
+// It assumes the provided map image covers these lat/lng bounds.
+const MAP_BOUNDS = {
+    lat: { min: 8, max: 37 }, // Approx lat range for India
+    lng: { min: 68, max: 98 }, // Approx lng range for India
+};
+const latLngToPercent = (lat: number, lng: number) => {
+    const y = 100 - ((lat - MAP_BOUNDS.lat.min) / (MAP_BOUNDS.lat.max - MAP_BOUNDS.lat.min)) * 100;
+    const x = ((lng - MAP_BOUNDS.lng.min) / (MAP_BOUNDS.lng.max - MAP_BOUNDS.lng.min)) * 100;
+    return { x, y };
+};
+
+
+// --- Types ---
+
+type Guess = {
   position: { x: number; y: number };
-  isCorrect: boolean | null;
+  points: number;
+  distance: number;
 };
 
-type LeaderboardEntry = {
-  name: string;
-  score: number;
-};
-
-const dummyLeaderboard: LeaderboardEntry[] = [
-  { name: "Explorer1", score: 400 },
-  { name: "HistoryBuff", score: 350 },
-  { name: "Archy", score: 300 },
-  { name: "Wanderer", score: 200 },
-];
+// --- Component ---
 
 export default function MonumentPlacementGame() {
-  const [unplacedMonuments, setUnplacedMonuments] = useState<Monument[]>(monuments);
-  const [placedMonuments, setPlacedMonuments] = useState<PlacedMonument[]>([]);
+  const [monuments, setMonuments] = useState<Monument[]>([]);
+  const [currentRound, setCurrentRound] = useState(0);
   const [score, setScore] = useState(0);
+  const [guess, setGuess] = useState<Guess | null>(null);
+  const [isGameOver, setGameOver] = useState(false);
 
   const mapInfo = useMemo(() => PlaceHolderImages.find(p => p.id === 'map-india'), []);
+  const currentMonument = monuments[currentRound];
+  const correctPosition = currentMonument ? latLngToPercent(currentMonument.location.lat, currentMonument.location.lng) : null;
 
-  const handleDrop = useCallback((e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const monumentId = e.dataTransfer.getData("monumentId");
-    const monument = monuments.find((m) => m.id === monumentId);
-    if (!monument) return;
+  // --- Game State Management ---
+
+  const startGame = useCallback(() => {
+    setMonuments(shuffleArray([...allMonuments]));
+    setCurrentRound(0);
+    setScore(0);
+    setGuess(null);
+    setGameOver(false);
+  }, []);
+
+  useEffect(() => {
+    startGame();
+  }, [startGame]);
+
+
+  // --- Event Handlers ---
+
+  const handleMapClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (guess || !currentMonument) return; // Don't allow new guess in the same round
 
     const mapRect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - mapRect.left) / mapRect.width) * 100;
     const y = ((e.clientY - mapRect.top) / mapRect.height) * 100;
-    
-    // Simplified accuracy check (not geographically accurate)
-    const isCorrect = Math.random() > 0.3; // 70% chance of being correct for demo
-    
-    if (isCorrect) {
-      setScore(s => s + 100);
-    }
 
-    setPlacedMonuments((prev) => [...prev, { monument, position: { x, y }, isCorrect }]);
-    setUnplacedMonuments((prev) => prev.filter((m) => m.id !== monumentId));
-  }, []);
+    const dx = x - correctPosition!.x;
+    const dy = y - correctPosition!.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
 
-  const handleDragStart = (e: React.DragEvent<HTMLDivElement>, monumentId: string) => {
-    e.dataTransfer.setData("monumentId", monumentId);
+    // Scoring logic: closer is better. Max points = 100.
+    const points = Math.max(0, Math.round(100 - distance * 5));
+
+    setGuess({ position: { x, y }, points, distance });
+    setScore(s => s + points);
   };
   
-  const resetGame = () => {
-    setUnplacedMonuments(monuments);
-    setPlacedMonuments([]);
-    setScore(0);
+  const handleNextRound = () => {
+    if (currentRound < monuments.length - 1) {
+      setCurrentRound(r => r + 1);
+      setGuess(null);
+    } else {
+      setGameOver(true);
+    }
+  }
+
+  // --- Render Logic ---
+
+  if (monuments.length === 0) {
+    return null; // or a loading state
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <div className="lg:col-span-2">
         <Card>
           <CardContent className="p-2">
             <div
-              className="relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-muted"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={handleDrop}
+              className={cn("relative w-full aspect-[4/5] rounded-lg overflow-hidden bg-muted", !guess && "cursor-crosshair")}
+              onClick={handleMapClick}
             >
-              {mapInfo && <Image src={mapInfo.imageUrl} alt="Map of India" fill className="object-cover" data-ai-hint={mapInfo.imageHint} />}
-              {placedMonuments.map(({ monument, position, isCorrect }) => (
-                <div
-                  key={monument.id}
-                  className={cn(
-                    "absolute w-12 h-12 rounded-full transform -translate-x-1/2 -translate-y-1/2 overflow-hidden border-4 shadow-lg",
-                    isCorrect === true && "border-green-500",
-                    isCorrect === false && "border-red-500",
-                    isCorrect === null && "border-primary"
-                  )}
-                  style={{ left: `${position.x}%`, top: `${position.y}%` }}
-                >
-                  <Image src={monument.image.url} alt={monument.name} fill className="object-cover" />
-                </div>
-              ))}
+              {mapInfo && <Image src={mapInfo.imageUrl} alt="Satellite map of India" fill className="object-cover" data-ai-hint={mapInfo.imageHint} />}
+              
+              {/* Display user's guess */}
+              {guess && (
+                 <div className="absolute transform -translate-x-1/2 -translate-y-1/2" style={{ left: `${guess.position.x}%`, top: `${guess.position.y}%` }}>
+                    <MapPin className={cn("w-8 h-8 drop-shadow-lg", guess.points > 0 ? 'text-blue-500' : 'text-red-600')} />
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 bg-background/80 text-foreground text-xs px-2 py-1 rounded-md">Your Guess</span>
+                 </div>
+              )}
+              
+               {/* Display correct answer after guess */}
+              {guess && correctPosition && (
+                 <>
+                    <div className="absolute transform -translate-x-1/2 -translate-y-1/2" style={{ left: `${correctPosition.x}%`, top: `${correctPosition.y}%` }}>
+                        <Target className="w-8 h-8 text-green-500 drop-shadow-lg animate-pulse" />
+                        <span className="absolute -top-6 left-1/2 -translate-x-1/2 bg-background/80 text-foreground text-xs px-2 py-1 rounded-md">Correct</span>
+                    </div>
+                     {/* Line connecting guess and answer */}
+                    <svg className="absolute top-0 left-0 w-full h-full pointer-events-none">
+                        <line 
+                            x1={`${guess.position.x}%`} y1={`${guess.position.y}%`}
+                            x2={`${correctPosition.x}%`} y2={`${correctPosition.y}%`}
+                            stroke="rgba(255, 255, 255, 0.7)"
+                            strokeWidth="2"
+                            strokeDasharray="5,5"
+                        />
+                    </svg>
+                 </>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -106,73 +157,53 @@ export default function MonumentPlacementGame() {
       <div className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle>Your Score</CardTitle>
+            <CardTitle>Score: {score}</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center justify-between">
-            <div className="text-4xl font-bold text-primary">{score}</div>
-            <Button variant="outline" size="icon" onClick={resetGame}>
-              <RefreshCw className="h-4 w-4" />
-            </Button>
+          <CardContent>
+            <div className="space-y-2">
+                <p className="text-sm text-muted-foreground">Round {currentRound + 1} of {monuments.length}</p>
+                <Progress value={((currentRound + 1) / monuments.length) * 100} />
+            </div>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Monuments</CardTitle>
+            <CardTitle>Find this Monument</CardTitle>
           </CardHeader>
-          <CardContent>
-            {unplacedMonuments.length > 0 ? (
-                <div className="grid grid-cols-3 gap-4">
-                {unplacedMonuments.map((monument) => (
-                    <div
-                    key={monument.id}
-                    draggable
-                    onDragStart={(e) => handleDragStart(e, monument.id)}
-                    className="flex flex-col items-center gap-2 cursor-grab active:cursor-grabbing"
-                    >
-                    <div className="w-16 h-16 rounded-lg overflow-hidden relative shadow-md">
-                        <Image src={monument.image.url} alt={monument.name} fill className="object-cover" />
-                    </div>
-                    <p className="text-xs text-center text-muted-foreground">{monument.name}</p>
-                    </div>
-                ))}
+          <CardContent className="text-center">
+            {isGameOver ? (
+                <div className="space-y-4">
+                     <Trophy className="w-16 h-16 text-amber-400 mx-auto"/>
+                     <h3 className="text-2xl font-bold">Game Over!</h3>
+                     <p className="text-muted-foreground">Your final score is:</p>
+                     <p className="text-4xl font-bold text-primary">{score}</p>
+                     <Button onClick={startGame}>
+                        <RefreshCw className="mr-2" />
+                        Play Again
+                    </Button>
                 </div>
             ) : (
-                <div className="text-center text-muted-foreground p-4">
-                    <p>All monuments placed!</p>
-                    <p className="font-bold text-lg">Final Score: {score}</p>
+                <div className="space-y-4">
+                    <div className="w-full aspect-video rounded-lg overflow-hidden relative shadow-md bg-muted">
+                        <Image src={currentMonument.image.url} alt={currentMonument.name} fill className="object-cover" />
+                    </div>
+                    <h3 className="text-xl font-headline">{currentMonument.name}</h3>
+                    
+                    {guess ? (
+                        <div className="p-4 bg-muted/50 rounded-lg text-center space-y-3">
+                            <p className="text-lg font-bold">You scored {guess.points} points!</p>
+                            <p className="text-sm text-muted-foreground">Your guess was {guess.distance.toFixed(1)} units away.</p>
+                            <Button onClick={handleNextRound} className="w-full">
+                                {currentRound === monuments.length - 1 ? 'Finish Game' : 'Next Round'}
+                            </Button>
+                        </div>
+                    ) : (
+                       <p className="text-muted-foreground">Click on the map to guess its location.</p>
+                    )}
                 </div>
             )}
           </CardContent>
-        </Card>
-        
-        <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <Trophy className="text-amber-500"/>
-                    Leaderboard
-                </CardTitle>
-            </CardHeader>
-            <CardContent>
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Rank</TableHead>
-                            <TableHead>Player</TableHead>
-                            <TableHead className="text-right">Score</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {dummyLeaderboard.map((player, index) => (
-                            <TableRow key={player.name}>
-                                <TableCell>{index + 1}</TableCell>
-                                <TableCell>{player.name}</TableCell>
-                                <TableCell className="text-right">{player.score}</TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </CardContent>
         </Card>
       </div>
     </div>
