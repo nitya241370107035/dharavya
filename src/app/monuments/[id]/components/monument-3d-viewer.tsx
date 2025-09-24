@@ -5,20 +5,30 @@ import React, { useState, useEffect, useRef } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Camera, Download } from "lucide-react";
+import { Camera, Download, Loader2, Play, Pause, Square } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
+import { generateNarrationAndAudio, type NarrationAudioOutput } from "@/ai/flows/narration-audio-flow";
 
 export default function Monument3DViewer({ monument }: { monument: Monument }) {
   const { toast } = useToast();
   const [isClient, setIsClient] = useState(false);
   const modelViewerRef = useRef<any>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const [isArSessionActive, setArSessionActive] = useState(false);
-
+  const [narration, setNarration] = useState<NarrationAudioOutput | null>(null);
+  const [narrationState, setNarrationState] = useState<"idle" | "loading" | "playing" | "paused" | "ended">("idle");
 
   useEffect(() => {
     setIsClient(true);
+    // Cleanup audio on component unmount
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -38,12 +48,12 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
 
   const handleInteraction = async (action: string) => {
     if (!modelViewerRef.current) {
-        toast({
-            variant: "destructive",
-            title: "Error",
-            description: "3D model is not ready yet.",
-        });
-        return;
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "3D model is not ready yet.",
+      });
+      return;
     }
 
     if (action === "Place in AR") {
@@ -74,6 +84,87 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     }
   };
   
+  const handleAudioGuide = async () => {
+    // If we are currently paused, just resume.
+    if (narrationState === "paused" && audioRef.current) {
+      audioRef.current.play();
+      setNarrationState("playing");
+      return;
+    }
+    
+    // If already playing, pause it.
+    if (narrationState === 'playing' && audioRef.current) {
+        audioRef.current.pause();
+        setNarrationState('paused');
+        return;
+    }
+
+    // If ended, play from the start.
+    if (narrationState === 'ended' && audioRef.current) {
+        audioRef.current.currentTime = 0;
+        audioRef.current.play();
+        setNarrationState('playing');
+        return;
+    }
+
+    // If idle (or for some reason narration isn't loaded), generate and play.
+    if (narrationState === 'idle' || !narration) {
+        setNarrationState("loading");
+        try {
+            const result = await generateNarrationAndAudio({
+                name: monument.name,
+                history: monument.history,
+                architecture: monument.architecture,
+                funFacts: monument.funFacts,
+            });
+            setNarration(result);
+
+            if (audioRef.current) {
+              audioRef.current.pause();
+            }
+            
+            const newAudio = new Audio(result.audio);
+            audioRef.current = newAudio;
+
+            newAudio.play();
+            setNarrationState("playing");
+
+            newAudio.onended = () => {
+                setNarrationState("ended");
+            };
+
+        } catch (error) {
+            console.error("Could not generate voice narration:", error);
+            toast({
+                variant: "destructive",
+                title: "Audio Guide Error",
+                description: "Could not generate voice narration. Please try again.",
+            });
+            setNarrationState("idle");
+        }
+    }
+  };
+
+  const renderAudioButtonIcon = () => {
+    switch (narrationState) {
+        case 'loading': return <Loader2 className="mr-2 h-4 w-4 animate-spin" />;
+        case 'playing': return <Pause className="mr-2 h-4 w-4" />;
+        case 'paused': return <Play className="mr-2 h-4 w-4" />;
+        case 'ended': return <Play className="mr-2 h-4 w-4" />;
+        default: return <Play className="mr-2 h-4 w-4" />;
+    }
+  }
+
+  const renderAudioButtonText = () => {
+    switch (narrationState) {
+        case 'loading': return 'Generating...';
+        case 'playing': return 'Pause Guide';
+        case 'paused': return 'Resume Guide';
+        case 'ended': return 'Play Again';
+        default: return 'Audio Guide';
+    }
+  }
+
   const isImmersiveModel = monument.arPlacement === 'wall';
 
   return (
@@ -128,6 +219,14 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
               <Camera className="mr-2 h-4 w-4" /> Place in AR
             </Button>
             
+            <Button
+              variant="outline"
+              onClick={handleAudioGuide}
+              disabled={narrationState === 'loading'}
+            >
+              {renderAudioButtonIcon()} {renderAudioButtonText()}
+            </Button>
+
             <Button
               variant="outline"
               onClick={() => {
