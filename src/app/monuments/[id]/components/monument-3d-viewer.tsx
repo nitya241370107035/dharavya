@@ -45,30 +45,36 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     }
   };
 
-  // Conditionally set AR attributes for immersive models vs. placeable models
-  const arProps = monument.arPlacement
-    ? { ar: true, "ar-modes": "webxr" } // For immersive 360 models, only use webxr
-    : {
-        ar: true,
-        "ar-modes": "webxr scene-viewer quick-look", // For placeable models
-        "ar-placement": "floor",
-      };
+  const modelViewerCommonProps = {
+    ref: modelViewerRef,
+    src: monument.modelPath,
+    alt: `A 3D model of ${monument.name}`,
+    "camera-controls": true,
+    "shadow-intensity": "1",
+    style: { width: "100%", height: "100%", position: "absolute" },
+    poster: monument.image.url,
+    ar: true,
+  };
 
   return (
     <Card className="overflow-hidden">
       <CardContent className="p-2">
         <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden">
           {isClient && (
-            <model-viewer
-              ref={modelViewerRef}
-              src={monument.modelPath}
-              alt={`A 3D model of ${monument.name}`}
-              camera-controls
-              shadow-intensity="1"
-              style={{ width: "100%", height: "100%", position: "absolute" }}
-              poster={monument.image.url}
-              {...arProps}
-            ></model-viewer>
+            <>
+              {monument.arPlacement === 'wall' ? (
+                 <model-viewer
+                    {...modelViewerCommonProps}
+                    ar-modes="webxr"
+                 ></model-viewer>
+              ) : (
+                 <model-viewer
+                    {...modelViewerCommonProps}
+                    ar-modes="webxr scene-viewer quick-look"
+                    ar-placement="floor"
+                  ></model-viewer>
+              )}
+            </>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
           <div className="absolute bottom-4 left-4 text-white pointer-events-none">
