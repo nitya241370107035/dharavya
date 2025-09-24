@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,12 +12,19 @@ import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
 export default function Monument3DViewer({ monument }: { monument: Monument }) {
   const { toast } = useToast();
   const [isClient, setIsClient] = useState(false);
+  const modelViewerRef = useRef<any>(null);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
   const handleInteraction = async (action: string) => {
+    if (action === "Place in AR") {
+      if (modelViewerRef.current) {
+        modelViewerRef.current.activateAR();
+      }
+    }
+
     toast({
       title: "Interaction",
       description: `Action: ${action}`,
@@ -53,6 +60,7 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
         <div className="relative aspect-video w-full rounded-lg bg-muted overflow-hidden">
           {isClient && (
             <model-viewer
+              ref={modelViewerRef}
               src={monument.modelPath}
               alt={`A 3D model of ${monument.name}`}
               camera-controls
