@@ -25,21 +25,25 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
 
   useEffect(() => {
     setIsClient(true);
+  }, []);
+
+  useEffect(() => {
     const modelViewer = modelViewerRef.current;
 
     const handleArStatus = (event: any) => {
       setArSessionActive(event.detail.status === "session-started");
-       if (event.detail.status === "session-ended") {
+      if (event.detail.status === "session-ended") {
         handleStopNarration();
       }
     };
 
-    modelViewer?.addEventListener("ar-status", handleArStatus);
-
-    return () => {
-      modelViewer?.removeEventListener("ar-status", handleArStatus);
-    };
-  }, [isClient]);
+    if (modelViewer) {
+      modelViewer.addEventListener("ar-status", handleArStatus);
+      return () => {
+        modelViewer.removeEventListener("ar-status", handleArStatus);
+      };
+    }
+  }, [isClient, modelViewerRef]);
 
   const handleInteraction = async (action: string) => {
     if (!modelViewerRef.current) {
