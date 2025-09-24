@@ -8,12 +8,19 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
-import Monument3DViewer from "./monument-3d-viewer";
 import CulturalChatbot from "@/components/ai/cultural-chatbot";
 import { Clock, Archive, Scaling, Lightbulb } from "lucide-react";
 import ReviewList from "@/components/reviews/review-list";
 import ReviewForm from "@/components/reviews/review-form";
 import { Separator } from "@/components/ui/separator";
+import dynamic from "next/dynamic";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const Monument3DViewer = dynamic(() => import("./monument-3d-viewer"), {
+  ssr: false,
+  loading: () => <Skeleton className="aspect-video w-full" />,
+});
+
 
 export default function MonumentDetailView({
   monument,
