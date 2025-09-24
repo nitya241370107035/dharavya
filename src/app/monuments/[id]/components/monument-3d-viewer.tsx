@@ -187,8 +187,7 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
                     camera-controls
                     ar
                     ar-modes="webxr"
-                    ar-placement="wall" 
-                    ar-scale="fixed"
+                    ar-placement="wall"
                     shadow-intensity="1"
                     style={{ width: "100%", height: "100%", position: "absolute" }}
                     poster={monument.image.url}
