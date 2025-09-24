@@ -107,6 +107,12 @@
       "description": "Uthirakosamangai Temple",
       "imageUrl": "/images/uthirakosamangai_temple.jpg",
       "imageHint": "Uthirakosamangai temple"
+    },
+    {
+      "id": "monument-konark-sun-temple",
+      "description": "Konark Sun Temple",
+      "imageUrl": "/images/konark_sun_temple.jpg",
+      "imageHint": "Konark temple"
     }
   ]
 }

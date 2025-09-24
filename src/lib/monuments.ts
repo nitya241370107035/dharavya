@@ -343,6 +343,26 @@ export const monuments: Monument[] = [
         funFacts: 'मंदिर में एक ही पन्ने से उकेरी गई नटराज (शिव का नृत्य रूप) की एक दुर्लभ, पांच फुट ऊंची प्रतिमा है। इस मूर्ति को साल के अधिकांश समय चंदन के लेप से ढक कर रखा जाता है।',
       },
     },
+  },
+  {
+    id: "konark-sun-temple",
+    name: "Konark Sun Temple",
+    summary: "A 13th-century CE Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri on the coastline of Odisha, India.",
+    history: "Built in 1250 CE by King Narasimhadeva I of the Eastern Ganga dynasty. It is a monumental representation of the Sun God Surya's chariot; its 24 wheels are decorated with symbolic designs and it is led by a team of six horses.",
+    architecture: "The temple is a classic example of Kalinga architecture. It is designed in the shape of a gigantic chariot with 24 elaborately carved stone wheels, each about 10 feet in diameter, and a team of six horses. The temple is made from Khondalite rocks.",
+    funFacts: "The temple is known as the 'Black Pagoda' because it was supposedly built with black granite. The 24 wheels of the chariot are sundials which can be used to calculate time accurately to a minute. The temple was declared a UNESCO World Heritage site in 1984.",
+    location: { lat: 19.8876, lng: 86.0945 },
+    modelPath: "/models/taj_mahal-v1.glb", // Using placeholder model
+    image: findImage("monument-konark-sun-temple"),
+    multilingual: {
+      hi: {
+        name: "कोणार्क सूर्य मंदिर",
+        summary: "ओडिशा के तट पर पुरी से लगभग 35 किलोमीटर (22 मील) उत्तर-पूर्व में कोणार्क में 13वीं शताब्दी का सूर्य मंदिर।",
+        history: "1250 ईस्वी में पूर्वी गंगा राजवंश के राजा नरसिंहदेव प्रथम द्वारा निर्मित। यह सूर्य देव सूर्य के रथ का एक स्मारकीय प्रतिनिधित्व है; इसके 24 पहिये प्रतीकात्मक डिजाइनों से सजाए गए हैं और इसका नेतृत्व छह घोड़ों की एक टीम करती है।",
+        architecture: "यह मंदिर कलिंग वास्तुकला का एक उत्कृष्ट उदाहरण है। इसे एक विशाल रथ के आकार में डिजाइन किया गया है जिसमें 24 विस्तृत रूप से नक्काशीदार पत्थर के पहिये हैं, प्रत्येक का व्यास लगभग 10 फीट है, और छह घोड़ों की एक टीम है। मंदिर खोंडालाइट चट्टानों से बना है।",
+        funFacts: "मंदिर को 'ब्लैक पैगोडा' के रूप में जाना जाता है क्योंकि यह कथित तौर पर काले ग्रेनाइट से बनाया गया था। रथ के 24 पहिये सूर्यघड़ी हैं जिनका उपयोग एक मिनट तक के समय की सटीक गणना के लिए किया जा सकता है। मंदिर को 1984 में यूनेस्को की विश्व धरोहर स्थल घोषित किया गया था।",
+      }
+    }
   }
 ];
 
