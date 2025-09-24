@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -37,6 +38,15 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
     }
   };
 
+  // Conditionally set AR attributes for immersive models
+  const arProps = monument.arPlacement
+    ? { "ar-modes": "webxr", ar: true }
+    : {
+        ar: true,
+        "ar-modes": "webxr scene-viewer quick-look",
+        "ar-placement": "floor",
+      };
+
   return (
     <Card className="overflow-hidden">
       <CardContent className="p-2">
@@ -46,12 +56,10 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
               src={monument.modelPath}
               alt={`A 3D model of ${monument.name}`}
               camera-controls
-              ar
-              ar-modes="webxr scene-viewer quick-look"
-              ar-placement={monument.arPlacement}
               shadow-intensity="1"
               style={{ width: "100%", height: "100%", position: "absolute" }}
               poster={monument.image.url}
+              {...arProps}
             ></model-viewer>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
