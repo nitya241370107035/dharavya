@@ -1,4 +1,3 @@
-
 // src/ai/flows/tts-flow.ts
 'use server';
 
@@ -42,31 +41,42 @@ async function toWav(pcmData: Buffer, channels = 1, rate = 24000, sampleWidth = 
 }
 
 export async function textToSpeech(input: TTSInput): Promise<TTSOutput> {
-  const { media } = await ai.generate({
-      model: googleAI.model('gemini-2.5-flash-preview-tts'),
-      config: {
-        responseModalities: ['AUDIO'],
-        speechConfig: {
-          voiceConfig: {
-            prebuiltVoiceConfig: { voiceName: 'Algenib' },
+    return ttsFlow(input);
+}
+
+const ttsFlow = ai.defineFlow(
+  {
+    name: 'ttsFlow',
+    inputSchema: TTSInputSchema,
+    outputSchema: TTSOutputSchema,
+  },
+  async (input) => {
+    const { media } = await ai.generate({
+        model: googleAI.model('gemini-2.5-flash-preview-tts'),
+        config: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: 'Algenib' },
+            },
           },
         },
-      },
-      prompt: input.text,
-    });
-
-    if (!media) {
-      throw new Error('No audio media returned from the TTS service.');
-    }
-
-    const audioBuffer = Buffer.from(
-      media.url.substring(media.url.indexOf(',') + 1),
-      'base64'
-    );
-    
-    const wavBase64 = await toWav(audioBuffer);
-
-    return {
-      audio: `data:audio/wav;base64,${wavBase64}`,
-    };
-}
+        prompt: input.text,
+      });
+  
+      if (!media) {
+        throw new Error('No audio media returned from the TTS service.');
+      }
+  
+      const audioBuffer = Buffer.from(
+        media.url.substring(media.url.indexOf(',') + 1),
+        'base64'
+      );
+      
+      const wavBase64 = await toWav(audioBuffer);
+  
+      return {
+        audio: `data:audio/wav;base64,${wavBase64}`,
+      };
+  }
+);
