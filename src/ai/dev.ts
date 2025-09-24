@@ -11,5 +11,7 @@ import '@/ai/flows/directions-flow.ts';
 import '@/ai/flows/directions-types.ts';
 import '@/ai/flows/review-moderation-flow.ts';
 import '@/ai/flows/review-analysis-flow.ts';
+import '@/ai/flows/tts-flow.ts';
+import '@/ai/flows/narration-flow.ts';
 
 

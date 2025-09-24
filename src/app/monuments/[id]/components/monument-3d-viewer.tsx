@@ -5,18 +5,41 @@ import React, { useState, useEffect, useRef } from "react";
 import type { Monument } from "@/lib/monuments";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Camera, Download, Expand } from "lucide-react";
+import { Camera, Download, Headphones, Loader2, Pause, Play } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getGuidance } from "@/ai/flows/ar-interaction-guidance";
+import { textToSpeech } from "@/ai/flows/tts-flow";
+import { generateNarration } from "@/ai/flows/narration-flow";
 
 export default function Monument3DViewer({ monument }: { monument: Monument }) {
   const { toast } = useToast();
   const [isClient, setIsClient] = useState(false);
   const modelViewerRef = useRef<any>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const [isArSessionActive, setArSessionActive] = useState(false);
+  const [narrationState, setNarrationState] = useState<'idle' | 'loading' | 'playing' | 'paused'>('idle');
+  const [narrationAudio, setNarrationAudio] = useState<string | null>(null);
+  const [narrationScript, setNarrationScript] = useState<string | null>(null);
+
 
   useEffect(() => {
     setIsClient(true);
-  }, []);
+    const modelViewer = modelViewerRef.current;
+
+    const handleArStatus = (event: any) => {
+      setArSessionActive(event.detail.status === "session-started");
+       if (event.detail.status === "session-ended") {
+        handleStopNarration();
+      }
+    };
+
+    modelViewer?.addEventListener("ar-status", handleArStatus);
+
+    return () => {
+      modelViewer?.removeEventListener("ar-status", handleArStatus);
+    };
+  }, [isClient]);
 
   const handleInteraction = async (action: string) => {
     if (!modelViewerRef.current) {
@@ -55,8 +78,69 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
       console.error("Failed to get guidance:", error);
     }
   };
+
+  const handlePlayNarration = async () => {
+    if (narrationAudio && audioRef.current) {
+      if (narrationState === 'paused') {
+        audioRef.current.play();
+        setNarrationState('playing');
+      }
+      return;
+    }
+
+    setNarrationState('loading');
+    try {
+      // 1. Generate narration script
+      const narrationResult = await generateNarration({
+        name: monument.name,
+        history: monument.history,
+        architecture: monument.architecture,
+        funFacts: monument.funFacts,
+      });
+      setNarrationScript(narrationResult.script);
+
+      // 2. Convert script to speech
+      const ttsResult = await textToSpeech({ text: narrationResult.script });
+      setNarrationAudio(ttsResult.audio);
+      setNarrationState('playing');
+    } catch (error) {
+      console.error("Failed to generate narration:", error);
+      toast({
+        variant: "destructive",
+        title: "Narration Error",
+        description: "Could not generate voice narration.",
+      });
+      setNarrationState('idle');
+    }
+  };
+
+  const handlePauseNarration = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      setNarrationState('paused');
+    }
+  };
+
+  const handleStopNarration = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    setNarrationState('idle');
+    setNarrationAudio(null);
+    setNarrationScript(null);
+  };
   
   const isImmersiveModel = monument.arPlacement === 'wall';
+
+  useEffect(() => {
+    if (narrationAudio && audioRef.current) {
+      audioRef.current.play();
+      audioRef.current.onended = () => {
+        setNarrationState('idle');
+      }
+    }
+  }, [narrationAudio]);
 
   return (
     <Card className="overflow-hidden">
@@ -94,6 +178,11 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
           <div className="absolute bottom-4 left-4 text-white pointer-events-none">
             <h3 className="font-bold text-lg">{monument.name}</h3>
           </div>
+           {isArSessionActive && narrationScript && narrationState !== 'idle' && (
+            <div className="absolute bottom-4 inset-x-4 p-2 bg-black/50 text-white text-xs rounded-lg text-center pointer-events-none">
+              <p>{narrationScript}</p>
+            </div>
+          )}
         </div>
         <div className="p-2">
           <p className="text-sm text-muted-foreground mb-4">
@@ -109,6 +198,25 @@ export default function Monument3DViewer({ monument }: { monument: Monument }) {
             >
               <Camera className="mr-2 h-4 w-4" /> Place in AR
             </Button>
+            {isArSessionActive && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  if (narrationState === 'playing') handlePauseNarration();
+                  else handlePlayNarration();
+                }}
+                disabled={narrationState === 'loading'}
+              >
+                {narrationState === 'loading' && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {narrationState === 'playing' && <Pause className="mr-2 h-4 w-4" />}
+                {narrationState !== 'playing' && <Headphones className="mr-2 h-4 w-4" />}
+                {narrationState === 'idle' && 'Listen'}
+                {narrationState === 'loading' && 'Loading...'}
+                {narrationState === 'playing' && 'Pause'}
+                {narrationState === 'paused' && 'Resume'}
+              </Button>
+            )}
+             {narrationAudio && <audio ref={audioRef} src={narrationAudio} />}
             <Button
               variant="outline"
               onClick={() => {
