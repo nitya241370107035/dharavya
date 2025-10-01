@@ -24,7 +24,9 @@ export default async function MonumentPage({ params }: { params: { id: string } 
 
   return (
     <AppLayout>
-      <MonumentDetailView monument={monument} />
+      <div className="animate-fade-in">
+        <MonumentDetailView monument={monument} />
+      </div>
     </AppLayout>
   );
 }
