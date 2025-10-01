@@ -1,8 +1,10 @@
 
+"use client";
+
+import React from 'react';
 import AppLayout from "@/components/layout/app-layout";
 import { monuments } from "@/lib/monuments";
 import MonumentCard from "@/components/monument-card";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Carousel,
   CarouselContent,
@@ -12,7 +14,8 @@ import {
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
+import Globe from '@/components/globe';
 
 export default function Home() {
   const featuredMonuments = monuments.slice(0, 5);
@@ -20,25 +23,28 @@ export default function Home() {
   return (
     <AppLayout>
       <div className="flex-1">
-        <section className="flex flex-col items-center justify-center text-center p-8 md:p-16 bg-card/50">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight font-headline text-primary">
-            Welcome to dharavya
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-            Our mission is to bring India's magnificent cultural heritage to your fingertips. Through immersive 3D models and Augmented Reality, we aim to make history interactive, accessible, and unforgettable for everyone, everywhere.
-          </p>
-          <p className="mt-2 text-lg text-muted-foreground max-w-3xl mx-auto">
-            Explore ancient stories, marvel at architectural wonders, and embark on a digital pilgrimage through time.
-          </p>
-          <Button asChild size="lg" className="mt-8">
-            <Link href="/explore">
-              Start Exploring <ArrowRight className="ml-2" />
-            </Link>
-          </Button>
+        <section className="relative flex flex-col items-center justify-center text-center p-8 h-[70vh] md:h-[80vh] overflow-hidden">
+          <div className="absolute inset-0">
+            <Globe />
+            <div className="absolute inset-0 bg-background/60 dark:bg-background/80 backdrop-blur-sm"></div>
+          </div>
+          <div className="relative z-10 animate-fade-in">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-headline text-foreground">
+              Discover World Heritage
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+              Our mission is to bring magnificent cultural heritage to your fingertips. Through immersive 3D models and Augmented Reality, we aim to make history interactive, accessible, and unforgettable.
+            </p>
+            <Button asChild size="lg" className="mt-8">
+              <Link href="/explore">
+                Start Exploring <Compass className="ml-2" />
+              </Link>
+            </Button>
+          </div>
         </section>
         
-        <section className="py-12 md:py-16">
-            <div className="container mx-auto">
+        <section className="py-16 md:py-24 bg-secondary/50">
+            <div className="container mx-auto animate-fade-in">
               <h2 className="text-3xl font-bold tracking-tight font-headline mb-8 text-center">
                 Featured Monuments
               </h2>
