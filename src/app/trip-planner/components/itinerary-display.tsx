@@ -1,4 +1,3 @@
-
 // src/app/trip-planner/components/itinerary-display.tsx
 "use client";
 
@@ -7,7 +6,7 @@ import { type TripPlannerOutput } from "@/ai/flows/trip-planner-types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
-  Clock, Bus, Train, Car, Plane, Footprints, Hotel, Utensils, Lightbulb, User, Route, ArrowLeft
+  Clock, Bus, Train, Car, Plane, Footprints, Hotel, Utensils, Lightbulb, User, Route, ArrowLeft, Wallet
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -28,7 +27,7 @@ export default function ItineraryDisplay({
   itineraryResult: TripPlannerOutput;
   onReset: () => void;
 }) {
-  const { itinerary, recommendations, aiTips } = itineraryResult;
+  const { itinerary, recommendations, aiTips, estimatedCost } = itineraryResult;
 
   const renderIcon = (travelMode: string) => {
     switch (travelMode) {
@@ -96,6 +95,28 @@ export default function ItineraryDisplay({
           </Card>
         </div>
         <div className="space-y-6">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Wallet /> Estimated Expenses</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="space-y-4">
+                        <div className="flex justify-between items-baseline">
+                            <span className="text-muted-foreground">Total</span>
+                            <span className="text-2xl font-bold">{estimatedCost.total}</span>
+                        </div>
+                        <Separator />
+                        <div className="space-y-2 text-sm">
+                            {estimatedCost.breakdown.map((item, index) => (
+                                <div key={index} className="flex justify-between">
+                                    <span className="text-muted-foreground">{item.item}</span>
+                                    <span className="font-medium">{item.cost}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Lightbulb className="text-amber-400" /> AI Tips</CardTitle>

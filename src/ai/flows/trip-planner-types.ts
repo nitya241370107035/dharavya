@@ -1,4 +1,3 @@
-
 import { z } from 'zod';
 
 export const TripPlannerInputSchema = z.object({
@@ -26,8 +25,17 @@ const RouteSegmentSchema = z.object({
     directions: z.string().describe("Brief, high-level directions."),
 });
 
+const EstimatedCostSchema = z.object({
+  total: z.string().describe("The estimated total cost of the trip in Indian Rupees (INR)."),
+  breakdown: z.array(z.object({
+    item: z.string().describe("Description of the cost item (e.g., Monument Tickets, Food, Transport)."),
+    cost: z.string().describe("Estimated cost for this item in INR."),
+  })).describe("A breakdown of the estimated costs.")
+});
+
 export const TripPlannerOutputSchema = z.object({
   itinerary: z.array(z.union([MonumentStopSchema, RouteSegmentSchema])).describe('A sequence of monument visits and travel segments.'),
+  estimatedCost: EstimatedCostSchema.describe("An estimation of the trip's total cost and a breakdown based on the selected budget."),
   recommendations: z.object({
     restaurants: z.array(z.string()).optional(),
     hotels: z.array(z.string()).optional(),

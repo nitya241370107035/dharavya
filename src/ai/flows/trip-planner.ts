@@ -1,4 +1,3 @@
-
 'use server';
 
 /**
@@ -35,8 +34,9 @@ const prompt = ai.definePrompt({
     3.  **Provide Details**: For each monument, include the best time to visit.
     4.  **Add Recommendations**: Suggest nearby restaurants and hotels that fit the user's budget.
     5.  **Give AI Tips**: Provide helpful, dynamic tips for the trip. For example, suggest alternative routes if there's traffic, or mention a local event happening near a monument.
+    6.  **Estimate Costs**: Provide a realistic cost estimation for the trip based on the user's budget level. Include an estimated total cost and a breakdown for major categories like "Monument Tickets", "Food", and "Transport". Present all costs in Indian Rupees (INR).
 
-    The final output should be a structured itinerary. The itinerary should be an array of stops and travel segments.
+    The final output should be a structured response containing the itinerary, cost estimates, recommendations, and AI tips.
     `,
 });
 
