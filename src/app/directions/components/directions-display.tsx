@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -9,7 +10,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Lightbulb, Route, ArrowLeft
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 
 export default function DirectionsDisplay({
   directionsResult,
@@ -21,7 +21,7 @@ export default function DirectionsDisplay({
   const { summary, route, aiTips, mapImageUrl } = directionsResult;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in">
        <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Your Route is Ready
@@ -34,7 +34,7 @@ export default function DirectionsDisplay({
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-            <Card>
+            <Card className="animate-fade-in" style={{ animationDelay: '150ms' }}>
                 <CardHeader>
                     <CardTitle>Route Summary</CardTitle>
                 </CardHeader>
@@ -42,7 +42,7 @@ export default function DirectionsDisplay({
                     <p className="text-muted-foreground">{summary}</p>
                 </CardContent>
             </Card>
-          <Card>
+          <Card className="animate-fade-in" style={{ animationDelay: '300ms' }}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><Route /> Step-by-Step Directions</CardTitle>
             </CardHeader>
@@ -52,7 +52,10 @@ export default function DirectionsDisplay({
                         {route.map((item, index) => (
                         <React.Fragment key={index}>
                             <div className="absolute left-[30px] top-0 h-full w-0.5 bg-border -translate-x-1/2" />
-                            <div className="relative mb-8">
+                            <div
+                              className="relative mb-8 animate-fade-in"
+                              style={{ animationDelay: `${100 * index}ms` }}
+                            >
                                 <div className="absolute left-6 -translate-x-1/2 top-1.5 z-10 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
                                     {index + 1}
                                 </div>
@@ -69,13 +72,19 @@ export default function DirectionsDisplay({
           </Card>
         </div>
         <div className="space-y-6">
-            <Card>
+            <Card className="animate-fade-in" style={{ animationDelay: '450ms' }}>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Lightbulb className="text-amber-400" /> AI Tips</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                     {aiTips.map((tip, index) => (
-                        <p key={index} className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-md border border-dashed">{tip}</p>
+                        <p
+                          key={index}
+                          className="text-sm text-muted-foreground p-3 bg-muted/50 rounded-md border border-dashed animate-fade-in"
+                          style={{ animationDelay: `${150 * index}ms` }}
+                        >
+                          {tip}
+                        </p>
                     ))}
                 </CardContent>
             </Card>

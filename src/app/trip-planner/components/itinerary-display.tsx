@@ -41,7 +41,7 @@ export default function ItineraryDisplay({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 animate-fade-in">
        <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Your Generated Itinerary
@@ -54,7 +54,7 @@ export default function ItineraryDisplay({
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <Card>
+          <Card className="animate-fade-in" style={{ animationDelay: '150ms' }}>
             <CardHeader>
               <CardTitle>Trip Route</CardTitle>
             </CardHeader>
@@ -63,7 +63,10 @@ export default function ItineraryDisplay({
                 {itinerary.map((item, index) => (
                    <React.Fragment key={index}>
                     <div className="absolute left-[30px] top-0 h-full w-0.5 bg-border -translate-x-1/2" />
-                     <div className="relative mb-8">
+                     <div
+                        className="relative mb-8 animate-fade-in"
+                        style={{ animationDelay: `${100 * index}ms` }}
+                      >
                         <div className="absolute left-6 -translate-x-1/2 top-1.5 z-10 w-8 h-8 rounded-full bg-background flex items-center justify-center border-2 border-primary">
                             {isMonumentStop(item) ? <User className="w-5 h-5 text-primary" /> : renderIcon(item.travelMode)}
                         </div>
@@ -95,7 +98,7 @@ export default function ItineraryDisplay({
           </Card>
         </div>
         <div className="space-y-6">
-            <Card>
+            <Card className="animate-fade-in" style={{ animationDelay: '300ms' }}>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Wallet /> Estimated Expenses</CardTitle>
                 </CardHeader>
@@ -117,17 +120,23 @@ export default function ItineraryDisplay({
                     </div>
                 </CardContent>
             </Card>
-            <Card>
+            <Card className="animate-fade-in" style={{ animationDelay: '450ms' }}>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Lightbulb className="text-amber-400" /> AI Tips</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
                     {aiTips.map((tip, index) => (
-                        <p key={index} className="text-sm text-muted-foreground p-2 bg-muted/50 rounded-md">{tip}</p>
+                        <p
+                          key={index}
+                          className="text-sm text-muted-foreground p-2 bg-muted/50 rounded-md animate-fade-in"
+                          style={{ animationDelay: `${150 * index}ms` }}
+                        >
+                          {tip}
+                        </p>
                     ))}
                 </CardContent>
             </Card>
-             <Card>
+             <Card className="animate-fade-in" style={{ animationDelay: '600ms' }}>
                 <CardHeader>
                     <CardTitle>Recommendations</CardTitle>
                 </CardHeader>
