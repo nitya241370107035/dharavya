@@ -12,7 +12,7 @@ import { z } from 'zod';
 export const DirectionsInputSchema = z.object({
   startLocation: z.string().describe("The user's starting point. Can be a named location or 'Current Location' for GPS-based detection."),
   destinationMonument: z.string().describe('The name of the destination monument.'),
-  travelMode: z.enum(['Walking', 'Driving', 'Public Transport']).describe('The preferred mode of transport.'),
+  travelMode: z.enum(['Walking', 'Driving', 'Public Transport', 'Flight']).describe('The preferred mode of transport.'),
 });
 export type DirectionsInput = z.infer<typeof DirectionsInputSchema>;
 
