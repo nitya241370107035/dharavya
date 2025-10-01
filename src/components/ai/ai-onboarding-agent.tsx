@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, from "react";
@@ -39,11 +40,15 @@ type Message = {
 };
 
 const appFeatures = [
-  "Explore 3D models of monuments",
-  "Play the 'Place the Monument' game",
-  "Learn about history, architecture, and fun facts",
-  "Use the AI Cultural Chatbot for questions",
-  "View content in multiple languages",
+  "Explore interactive 3D models of monuments",
+  "Experience monuments in Augmented Reality (AR), including immersive 360° views",
+  "Listen to AI-generated audio guides for each monument",
+  "Play the 'Place the Monument' map game to test your geography skills",
+  "Use the AI Trip Planner to create customized itineraries",
+  "Get AI-powered directions to any monument",
+  "Read and leave reviews and ratings for monuments",
+  "Ask the AI Cultural Chatbot questions about any monument",
+  "Switch between English and Hindi languages",
 ];
 
 export default function AIOnboardingAgent({
