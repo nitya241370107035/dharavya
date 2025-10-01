@@ -20,7 +20,7 @@ type MonumentCardProps = {
 
 export default function MonumentCard({ monument, className }: MonumentCardProps) {
   return (
-    <Card className={cn("flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 group", className)}>
+    <Card className={cn("flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 group h-full", className)}>
       <CardHeader className="p-0">
         <div className="relative aspect-video overflow-hidden">
           <Image
