@@ -30,7 +30,7 @@ const prompt = ai.definePrompt({
     name: 'reviewModerationPrompt',
     input: { schema: ReviewModerationInputSchema },
     output: { schema: ReviewModerationOutputSchema },
-    prompt: `You are a content moderator for a travel app called "Monumental India". Your job is to review user-submitted comments for monuments and ensure they are appropriate.
+    prompt: `You are a content moderator for a travel app called "dharavya". Your job is to review user-submitted comments for monuments and ensure they are appropriate.
 
     Please analyze the following review text:
     "{{{reviewText}}}"

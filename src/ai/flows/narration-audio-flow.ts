@@ -36,7 +36,7 @@ const narrationPrompt = ai.definePrompt({
     name: 'narrationScriptPrompt',
     input: { schema: NarrationAudioInputSchema },
     output: { schema: z.object({ script: z.string() }) },
-    prompt: `You are an expert storyteller and tour guide for "Monumental India". Your task is to combine the provided details about a monument into a single, engaging, and conversational narration script.
+    prompt: `You are an expert storyteller and tour guide for "dharavya". Your task is to combine the provided details about a monument into a single, engaging, and conversational narration script.
 
 The script should flow naturally from one topic to the next. Start by introducing the monument. Then, weave together its history, its architectural marvels, and finally, share some interesting fun facts.
 

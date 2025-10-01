@@ -11,7 +11,7 @@ export default function AppHeader() {
         <div className="flex items-center gap-2">
             <AppLogo className="w-6 h-6 text-primary" />
             <span className="text-md font-semibold font-headline">
-              Monumental India
+              dharavya
             </span>
         </div>
     </header>

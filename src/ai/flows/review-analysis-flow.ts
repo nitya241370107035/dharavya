@@ -30,7 +30,7 @@ const prompt = ai.definePrompt({
     name: 'reviewAnalysisPrompt',
     input: { schema: ReviewAnalysisInputSchema },
     output: { schema: ReviewAnalysisOutputSchema },
-    prompt: `You are an expert in sentiment analysis. Your task is to analyze the following user review for the "Monumental India" app and determine if the sentiment is Positive, Negative, or Neutral.
+    prompt: `You are an expert in sentiment analysis. Your task is to analyze the following user review for the "dharavya" app and determine if the sentiment is Positive, Negative, or Neutral.
 
     User Review:
     "{{{reviewText}}}"

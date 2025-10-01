@@ -35,7 +35,7 @@ const prompt = ai.definePrompt({
     schema: ARInteractionGuidanceInputSchema,
   },
   output: {schema: ARInteractionGuidanceOutputSchema},
-  prompt: `You are an AI assistant in an AR application called Monumental India that guides users through the app's AR interactions and monument placement game.
+  prompt: `You are an AI assistant in an AR application called dharavya that guides users through the app's AR interactions and monument placement game.
 
   The user is currently interacting with the AR features or the monument placement game. Provide clear and concise guidance based on the user's actions, the current monument (if applicable), and the selected language.
 

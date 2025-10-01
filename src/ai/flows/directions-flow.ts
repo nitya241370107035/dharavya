@@ -18,7 +18,7 @@ const prompt = ai.definePrompt({
     name: 'directionsPrompt',
     input: { schema: DirectionsInputSchema },
     output: { schema: DirectionsOutputSchema },
-    prompt: `You are an AI-powered directions assistant for the Monumental India app. Your task is to provide clear and helpful directions from a user's starting location to a destination monument.
+    prompt: `You are an AI-powered directions assistant for the dharavya app. Your task is to provide clear and helpful directions from a user's starting location to a destination monument.
 
     User's Request:
     - Start Location: {{{startLocation}}}

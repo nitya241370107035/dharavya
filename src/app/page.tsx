@@ -22,7 +22,7 @@ export default function Home() {
       <div className="flex-1">
         <section className="flex flex-col items-center justify-center text-center p-8 md:p-16 bg-card/50">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight font-headline text-primary">
-            Welcome to Monumental India
+            Welcome to dharavya
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
             Our mission is to bring India's magnificent cultural heritage to your fingertips. Through immersive 3D models and Augmented Reality, we aim to make history interactive, accessible, and unforgettable for everyone, everywhere.

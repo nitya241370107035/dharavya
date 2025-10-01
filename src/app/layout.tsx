@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'Monumental India',
+  title: 'dharavya',
   description: 'Explore Indian heritage in augmented reality.',
   icons: {
     icon: "/favicon.ico",

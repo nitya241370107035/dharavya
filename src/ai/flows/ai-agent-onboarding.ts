@@ -31,7 +31,7 @@ const prompt = ai.definePrompt({
   name: 'aiAgentOnboardingPrompt',
   input: {schema: AIAgentOnboardingInputSchema},
   output: {schema: AIAgentOnboardingOutputSchema},
-  prompt: `You are a virtual AI guide for a mobile application called Monumental India, designed to help new users understand the app's features and functionality.
+  prompt: `You are a virtual AI guide for a mobile application called dharavya, designed to help new users understand the app's features and functionality.
 
   The application has the following features:
   {{#each appFeatures}}
