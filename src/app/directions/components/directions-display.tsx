@@ -3,33 +3,62 @@
 
 import React from "react";
 import Image from "next/image";
-import { type DirectionsOutput } from "@/ai/flows/directions-types";
+import Link from "next/link";
+import { type DirectionsOutput, type DirectionsInput } from "@/ai/flows/directions-types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
-  Lightbulb, Route, ArrowLeft
+  Lightbulb, Route, ArrowLeft, Map as MapIcon
 } from "lucide-react";
+
+const getGoogleMapsUrl = (input: DirectionsInput) => {
+    const baseUrl = "https://www.google.com/maps/dir/?api=1";
+    const origin = encodeURIComponent(input.startLocation);
+    const destination = encodeURIComponent(input.destinationMonument);
+    
+    let travelMode = 'driving';
+    switch (input.travelMode) {
+        case 'Walking': travelMode = 'walking'; break;
+        case 'Public Transport': travelMode = 'transit'; break;
+        case 'Driving': travelMode = 'driving'; break;
+        // Flights are not a standard Google Maps travel mode for directions
+        case 'Flight': return `https://www.google.com/maps/search/?api=1&query=${destination}`;
+    }
+
+    return `${baseUrl}&origin=${origin}&destination=${destination}&travelmode=${travelMode}`;
+}
+
 
 export default function DirectionsDisplay({
   directionsResult,
+  directionsInput,
   onReset
 }: {
   directionsResult: DirectionsOutput;
+  directionsInput: DirectionsInput;
   onReset: () => void;
 }) {
   const { summary, route, aiTips, mapImageUrl } = directionsResult;
+  const googleMapsUrl = getGoogleMapsUrl(directionsInput);
 
   return (
     <div className="space-y-8 animate-fade-in">
-       <div className="flex justify-between items-center">
+       <div className="flex justify-between items-center gap-4">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Your Route is Ready
         </h1>
-        <Button variant="outline" onClick={onReset}>
-          <ArrowLeft className="mr-2" />
-          Plan a New Route
-        </Button>
+        <div className="flex gap-2">
+            <Button variant="outline" asChild>
+                <Link href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                    <MapIcon className="mr-2" /> Open in Google Maps
+                </Link>
+            </Button>
+            <Button variant="outline" onClick={onReset}>
+                <ArrowLeft className="mr-2" />
+                New Route
+            </Button>
+        </div>
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

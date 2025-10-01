@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -27,6 +28,7 @@ import DirectionsDisplay from "./directions-display";
 export default function DirectionsHome() {
   const { toast } = useToast();
   const [directionsResult, setDirectionsResult] = React.useState<DirectionsOutput | null>(null);
+  const [directionsInput, setDirectionsInput] = React.useState<DirectionsInput | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
 
   const form = useForm<DirectionsInput>({
@@ -41,8 +43,10 @@ export default function DirectionsHome() {
   const onSubmit = async (data: DirectionsInput) => {
     setIsLoading(true);
     setDirectionsResult(null);
+    setDirectionsInput(null);
     try {
       const result = await getDirections(data);
+      setDirectionsInput(data);
       setDirectionsResult(result);
     } catch (error) {
       console.error("Failed to generate directions:", error);
@@ -55,6 +59,11 @@ export default function DirectionsHome() {
       setIsLoading(false);
     }
   };
+  
+  const handleReset = () => {
+    setDirectionsResult(null);
+    setDirectionsInput(null);
+  }
 
   if (isLoading) {
     return (
@@ -66,8 +75,8 @@ export default function DirectionsHome() {
     )
   }
 
-  if (directionsResult) {
-    return <DirectionsDisplay directionsResult={directionsResult} onReset={() => setDirectionsResult(null)} />;
+  if (directionsResult && directionsInput) {
+    return <DirectionsDisplay directionsResult={directionsResult} directionsInput={directionsInput} onReset={handleReset} />;
   }
 
   return (
